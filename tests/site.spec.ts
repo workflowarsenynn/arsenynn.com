@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import annflowChannel from '../src/content/annflow/channel.json';
 
 // Матрица ширин из advisory (Claude Code implementation brief, TESTS).
 const viewports = [
@@ -819,7 +820,7 @@ test.describe('английская версия annFlow', () => {
   test('все страницы мира на английском: нет кириллицы в тексте', async ({ page, request }) => {
     const list = await (await request.get('/en/annflow/')).text();
     const slugs = [...list.matchAll(/\/en\/annflow\/projects\/([a-z-]+)\//g)].map((m) => m[1]);
-    expect(new Set(slugs).size).toBe(7);
+    expect([...new Set(slugs)].sort()).toEqual(annflowChannel.series.map((series) => series.slug).sort());
     const pages = ['/en/annflow/', ...new Set(slugs.map((s) => `/en/annflow/projects/${s}/`))];
     for (const path of pages) {
       await page.goto(path);
@@ -866,7 +867,7 @@ test.describe('мир annFlow', () => {
 
   test('от серии до заметки и дальше по порядку', async ({ page }) => {
     await page.goto('/annflow/');
-    await expect(page.locator('.series-row')).toHaveCount(7);
+    await expect(page.locator('.series-row')).toHaveCount(annflowChannel.series.length);
     await expect(page.getByText('С чего всё началось')).toHaveCount(0);
     await page.locator('.series-row', { hasText: 'VoxBase' }).click();
     await expect(page).toHaveURL(/\/annflow\/projects\/voxbase\/$/);
