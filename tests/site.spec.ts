@@ -1,6 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import annflowChannel from '../src/content/annflow/channel.json';
+import { readFileSync } from 'node:fs';
+
+const annflowChannel: { series: { slug: string }[] } = JSON.parse(
+  readFileSync(new URL('../src/content/annflow/channel.json', import.meta.url), 'utf8'),
+);
 
 // Матрица ширин из advisory (Claude Code implementation brief, TESTS).
 const viewports = [
