@@ -53,10 +53,10 @@ const chapterOf = (url: string) => (staged.has(postOf(url)) ? postOf(url) : unde
   {project.contents?.length && (
     <ProjectStrip
       id={`contents-${project.id}`}
-      label={t.contentsLabel}
+      label={project.contentsLabel ?? t.contentsLabel}
       owner={project.title}
       part={project.title}
-      items={project.contents.map((item) => ({ ...item, num: item.meta, chapter: chapterOf(item.url) }))}
+      items={project.contents.map((item) => ({ ...item, num: item.meta, chapter: item.url ? chapterOf(item.url) : undefined }))}
       all={project.contentsAll}
     />
   )}

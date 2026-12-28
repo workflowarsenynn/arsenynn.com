@@ -135,7 +135,7 @@ a.travel-row:hover .travel-arrow {
 
 .travel-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: 2ch minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0 var(--space-1);
   min-height: var(--tap-row);
@@ -160,7 +160,7 @@ a.travel-row:hover .travel-arrow {
 }
 
 .travel-row__detail {
-  display: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .travel-heading {
@@ -232,6 +232,11 @@ a.travel-row:hover .travel-arrow {
   margin-bottom: var(--space-3);
 }
 
+.travel-channel {
+  margin-top: var(--space-3);
+  font-size: var(--text-meta);
+}
+
 .travel-end {
   display: flex;
   flex-wrap: wrap;
@@ -272,10 +277,6 @@ a.travel-row:hover .travel-arrow {
 
   .travel-row {
     gap: 0 var(--space-2);
-  }
-
-  .travel-row__detail {
-    display: block;
   }
 
   .travel-reading {

@@ -3,9 +3,24 @@ import type { Project } from './types';
 import { lastTelegramPost, signalFor, type Signal } from '../lib/activity';
 import type { Locale } from '../lib/i18n';
 import activity from '../content/activity.json';
+import { publishedSeries, seriesPath } from '../content/travel-log';
 
 // Даты от Telegram-бота для проектов без публичной ленты (scripts/telegram/activity.mjs).
 const botActivity = activity as Record<string, { chat: string; lastActivity: string | null }>;
+
+// Оглавление Travel Log на главной: только серии с уже вышедшими публикациями.
+function travelLogContents(): NonNullable<Project['contents']> {
+  return publishedSeries.map((item) => {
+    const image = item.stories.flatMap((story) => story.media ?? []).find((medium) => medium.kind === 'image');
+    const thumb = image?.sources.find((source) => source.width >= 480)?.url;
+    return {
+      title: item.title,
+      note: item.stories[0].title,
+      path: seriesPath(item.slug),
+      ...(thumb ? { thumb } : {}),
+    };
+  });
+}
 
 export type ProjectView = Project & { lastActivity?: Date; signal: Signal };
 
@@ -36,7 +51,13 @@ export async function getProjects(locale: Locale = 'ru'): Promise<ProjectView[]>
               parts: d.parts?.map((p) => ({ ...p, label: p.labelEn })),
             }
           : { links };
-      return { id: e.id, ...d, ...localized, lastActivity, signal: signalFor(lastActivity, now) };
+      const contents =
+        e.id === 'travel-log'
+          ? locale === 'ru'
+            ? travelLogContents()
+            : undefined
+          : localized.contents ?? d.contents;
+      return { id: e.id, ...d, ...localized, contents, lastActivity, signal: signalFor(lastActivity, now) };
     }),
   );
   return views.sort((a, b) => a.order - b.order);

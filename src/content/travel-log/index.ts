@@ -7,6 +7,9 @@ export const travelLog = {
   seriesContentsLabel: 'Публикации серии',
   readSeriesLabel: 'Открыть серию',
   readStoryLabel: 'Открыть публикацию',
+  channelLabel: 'Канал в Telegram',
+  channelUrl: 'https://t.me/travellogg',
+  newTabLabel: ' (откроется в новой вкладке)',
   allSeriesLabel: 'Все серии',
   mark: '/travel-log/emblem.svg',
   identity: '/travel-log/identity.svg',
@@ -88,8 +91,20 @@ const series: TravelSeries[] = [
   { slug: 'turkey', title: 'Турция', stories: [] },
 ];
 
-// Этот список используется и в публичном оглавлении, и при генерации маршрутов.
+// В публичном оглавлении только серии с вышедшими материалами: будущие темы не анонсируются.
 export const publishedSeries = series.filter(({ stories }) => stories.length > 0);
+
+export function storyCountLabel(count: number) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  const word =
+    mod10 === 1 && mod100 !== 11
+      ? 'публикация'
+      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+        ? 'публикации'
+        : 'публикаций';
+  return `${count} ${word}`;
+}
 
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   dateStyle: 'long',

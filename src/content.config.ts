@@ -60,6 +60,8 @@ const projects = defineCollection({
       radio: z.url().optional(),
       /** Страница всех проектов. Если задана, contents на главной идут раскрытой лентой. */
       contentsAll: z.string().startsWith('/').optional(),
+      /** Заголовок ленты contents на главной: по умолчанию «Проекты». */
+      contentsLabel: z.string().min(1).optional(),
       /** Оглавление канала: проекты со ссылками на первые посты (пока только annFlow). */
       contents: z
         .array(
@@ -81,8 +83,8 @@ const projects = defineCollection({
             accent: z.boolean().optional(),
             /** Кадр-обложка 16:9 из public/thumbs/. */
             thumb: z.string().startsWith('/').optional(),
-            url: z.url().refine((u) => u.startsWith('https://'), 'Ссылка должна начинаться с https://'),
-          }),
+            url: z.url().refine((u) => u.startsWith('https://'), 'Ссылка должна начинаться с https://').optional(),
+          }).refine((item) => Boolean(item.url || item.path), 'У пункта оглавления должна быть ссылка или путь на сайте'),
         )
         .optional(),
       /** Части с главами (у @arsenynn): каждая часть раскрывается списком видео. */

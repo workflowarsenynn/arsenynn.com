@@ -579,11 +579,23 @@
     - memory
     - literature
   shortDescription: Путешествия, политика и историческая память.
+  longDescription:
+    - "Travel Log — авторская линия о путешествиях, политике и исторической памяти."
+    - "Фотографии, видео, наблюдения и тексты собираются в отдельные серии, посвящённые одному месту."
+    - "Публикации выходят в Telegram и складываются на сайте в последовательное чтение — от первой заметки до последней."
   status: active
   links:
     - { label: Читать Travel Log, url: /travel-log/, type: site, locale: ru, primary: true }
+    - { label: Telegram, url: https://t.me/travellogg, type: telegram, locale: ru }
+  contentsAll: /travel-log/
+  contentsLabel: Серии
   mark: { src: /travel-log/emblem.svg, width: 1024, height: 1024 }
+  feed: travellogg
   en:
     shortDescription: "Places, stories, and what remains after the journey."
+    longDescription:
+      - "Travel Log is an authorial line about travel, politics and historical memory."
+      - "Photographs, video, observations and texts are gathered into separate series, each devoted to one place."
+      - "Posts appear on Telegram and come together on the site as a continuous reading sequence, from the first note to the last."
     statusLabel: Coming soon
   detailPageEnabled: true
