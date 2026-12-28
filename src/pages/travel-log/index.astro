@@ -2,7 +2,7 @@
 import Layout from '../../components/travel-log/Layout.astro';
 import Figure from '../../components/travel-log/Figure.astro';
 import { asset } from '../../data/asset';
-import { introduction, publishedSeries, seriesPath, storyPath, travelLog } from '../../content/travel-log';
+import { introduction, publishedSeries, seriesPath, storyCountLabel, storyPath, travelLog } from '../../content/travel-log';
 
 const featuredSeries = publishedSeries[0];
 const opening = featuredSeries?.stories[0];
@@ -32,15 +32,22 @@ const cover = opening?.media?.find((medium) => medium.kind === 'image');
   {publishedSeries.length > 0 && <section class="travel-section" aria-labelledby="travel-contents">
     <h2 id="travel-contents">{travelLog.contentsLabel}</h2>
     <ol class="travel-list">
-      {publishedSeries.map((item) => (
+      {publishedSeries.map((item, index) => (
         <li>
           <a class="travel-row" href={asset(seriesPath(item.slug))}>
+            <span class="travel-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <span class="travel-row__title">{item.title}</span>
-            <span class="meta travel-row__detail">{travelLog.readSeriesLabel}</span>
+            <span class="meta travel-row__detail">{storyCountLabel(item.stories.length)}</span>
             <span class="travel-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       ))}
     </ol>
   </section>}
+
+  <p class="travel-channel">
+    <a class="action action--text" href={travelLog.channelUrl} target="_blank" rel="noopener">
+      {travelLog.channelLabel}<span class="action__arrow" aria-hidden="true">↗</span><span class="visually-hidden">{travelLog.newTabLabel}</span>
+    </a>
+  </p>
 </Layout>

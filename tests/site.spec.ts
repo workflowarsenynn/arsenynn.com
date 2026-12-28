@@ -50,20 +50,47 @@ test('все семь проектов на месте, прямые ссылк�
   }
 });
 
+test('Travel Log на главной: Telegram, About и оглавление серий', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#travel-log');
+  const telegram = section.getByRole('link', { name: 'Telegram' });
+  await expect(telegram).toBeVisible();
+  await expect(telegram).toHaveAttribute('href', 'https://t.me/travellogg');
+  await expect(section.getByRole('link', { name: 'Читать Travel Log' })).toHaveAttribute('href', '/travel-log/');
+
+  const strip = section.locator('#contents-travel-log');
+  await expect(strip.locator('.strip__item')).toHaveCount(1);
+  await expect(strip.locator('a.strip__card')).toHaveCount(1);
+  await expect(strip.locator('a.strip__card')).toHaveAttribute('href', '/travel-log/places/catalonia/');
+  await expect(strip).toContainText('Каталония');
+  await expect(section).not.toContainText('Прага');
+  await expect(section).not.toContainText('Венеция');
+  await expect(strip.getByRole('link', { name: /Все/ })).toHaveAttribute('href', '/travel-log/');
+
+  const about = section.locator('[aria-controls="about-travel-log"]');
+  await expect(about).toBeVisible();
+  await about.click();
+  await expect(section.locator('#about-travel-log')).toBeVisible();
+});
+
 test('оглавления Travel Log ведут к сериям и опубликованным материалам', async ({ page }) => {
   await page.goto('/travel-log/');
   const contents = page.getByRole('region', { name: 'Оглавление' });
-  const series = await contents.getByRole('link').all();
-  expect(series.length).toBeGreaterThan(0);
-  await expect(contents.getByRole('listitem')).toHaveCount(series.length);
+  await expect(contents.getByRole('listitem')).toHaveCount(1);
+  await expect(contents.getByRole('link')).toHaveCount(1);
+  await expect(contents.locator('.travel-row__title')).toHaveText(['Каталония']);
+  await expect(page.locator('main')).not.toContainText('Прага');
+  await expect(page.locator('main')).not.toContainText('Венеция');
+  await expect(page.locator('main')).not.toContainText('Шри-Ланка');
+  await expect(page.getByRole('link', { name: /Канал в Telegram/ })).toHaveAttribute('href', 'https://t.me/travellogg');
   await contents.getByRole('link', { name: /Каталония/ }).click();
   await expect(page.getByRole('heading', { name: 'Каталония', level: 1 })).toBeVisible();
 
   const stories = page.getByRole('region', { name: 'Публикации серии' });
-  const titles = await stories.locator('.travel-row__title').allTextContents();
-  expect(titles.length).toBeGreaterThan(0);
+  const storyTitles = await stories.locator('.travel-row__title').allTextContents();
+  expect(storyTitles.length).toBeGreaterThan(0);
   const articles = await page.locator('main article h2').allTextContents();
-  expect(titles).toEqual(articles);
+  expect(storyTitles).toEqual(articles);
   await stories.getByRole('link', { name: 'Между автономией и суверенитетом' }).click();
   await expect(page).toHaveURL(/#between-autonomy-and-sovereignty$/);
 });

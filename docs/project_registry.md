@@ -1,5 +1,5 @@
 # Project Registry
-LastUpdated: 2026-11-04 23:15 MSK
+LastUpdated: 2026-12-28 07:22 MSK
 
 Журнал проверки ссылок и открытых вопросов. Источник ссылок для сайта: `src/data/projects.ts` и `src/data/site.ts`.
 
@@ -21,7 +21,8 @@ LastUpdated: 2026-11-04 23:15 MSK
 | 05 | annFlow | `annflow` | Telegram (primary) | https://t.me/annsflow | канал найден |
 | 06 | Party Protocol | `party-protocol` | Website (primary) | https://partyproto.ru | 200, открывается в РФ без VPN (с 2026-11-16) |
 | 06 | Party Protocol | `party-protocol` | Telegram | https://t.me/partyprotocol | канал найден |
-| 07 | Travel Log | `travel-log` | Coming soon | нет | публичного канала нет, ссылку не ставить |
+| 07 | Travel Log | `travel-log` | Читать Travel Log (primary) | https://arsenynn.com/travel-log/ | 200, вступление и серия «Каталония» |
+| 07 | Travel Log | `travel-log` | Telegram | https://t.me/travellogg | канал найден 2026-12-28, публичный канал проекта |
 
 ## Open questions
 
