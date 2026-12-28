@@ -1,0 +1,36 @@
+---
+import Figure from './Figure.astro';
+import { asset } from '../../data/asset';
+import { travelLog, type TravelStory } from '../../content/travel-log';
+
+interface Props {
+  story: TravelStory;
+  showIdentity?: boolean;
+  priority?: boolean;
+}
+const { story, showIdentity = false, priority = false } = Astro.props;
+---
+{Boolean(story.media?.length) && (
+  <div class="travel-media">
+    {story.media?.map((medium, i) => medium.kind === 'image' ? (
+      <Figure image={medium} priority={priority && i === 0} />
+    ) : (
+      <figure class="travel-figure">
+        <video controls playsinline preload="none" poster={asset(medium.poster)}
+          width={medium.width} height={medium.height} aria-label={medium.label}>
+          <source src={asset(medium.src)} type="video/mp4" />
+          {medium.captions?.map((track) => (
+            <track kind="captions" src={asset(track.src)} srclang={track.language} label={track.label} />
+          ))}
+        </video>
+        {medium.caption && <figcaption class="meta">{medium.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+)}
+{story.paragraphs && (
+  <div class="travel-reading">
+    {showIdentity && <img class="travel-reading__identity" src={asset(travelLog.identity)} alt="" width="1254" height="1254" />}
+    {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+)}

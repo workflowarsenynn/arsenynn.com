@@ -34,6 +34,7 @@ const projects = defineCollection({
           label: z.string().min(1),
           /** Подпись на /en/, если отличается (например, «Часть I» -> Part I). */
           labelEn: z.string().min(1).optional(),
+          locale: z.enum(['ru', 'en']).optional(),
           /** Внешняя ссылка по https:// или страница сайта от корня. */
           url: z.string().refine((u) => u.startsWith('https://') || u.startsWith('/'), 'Ссылка: https:// или путь от корня сайта'),
           type: z.enum(['telegram', 'website', 'portfolio', 'listen', 'chapter', 'site', 'other']),

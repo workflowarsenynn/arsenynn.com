@@ -4,7 +4,7 @@ import { asset } from '../data/asset';
 import { localePath, toLocale, ui } from '../lib/i18n';
 
 type Crumb = { label: string; href: string };
-type Props = { crumbs: Crumb[]; alternate: string };
+type Props = { crumbs: Crumb[]; alternate?: string };
 const { crumbs, alternate } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const other = locale === 'ru' ? 'en' : 'ru';
@@ -18,9 +18,9 @@ const t = ui[locale];
       <a href={asset(localePath(locale, c.href))}>{c.label}</a>
     </>
   ))}
-  <a class="world-bar__lang" href={asset(localePath(other, alternate))} hreflang={other} lang={other}>
+  {alternate !== undefined && <a class="world-bar__lang" href={asset(localePath(other, alternate))} hreflang={other} lang={other}>
     <span aria-hidden="true">{t.switchLabel}</span><span class="visually-hidden">{t.switchName}</span>
-  </a>
+  </a>}
 </nav>
 
 <style>

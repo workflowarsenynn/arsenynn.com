@@ -43,11 +43,29 @@ test('все семь проектов на месте, прямые ссылк�
   await page.goto('/');
   await expect(page.locator('article.project')).toHaveCount(7);
   const primary = page.locator('article.project .action--primary');
-  await expect(primary).toHaveCount(7); // у Travel Log ссылки нет, у Party Protocol ещё пробный доступ
+  await expect(primary).toHaveCount(8); // У Party Protocol также есть пробный доступ.
   for (const link of await primary.all()) {
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', /^(https:\/\/|\/annflow\/)/);
+    await expect(link).toHaveAttribute('href', /^(https:\/\/|\/(annflow|travel-log)\/)/);
   }
+});
+
+test('оглавления Travel Log ведут к сериям и опубликованным материалам', async ({ page }) => {
+  await page.goto('/travel-log/');
+  const contents = page.getByRole('region', { name: 'Оглавление' });
+  const series = await contents.getByRole('link').all();
+  expect(series.length).toBeGreaterThan(0);
+  await expect(contents.getByRole('listitem')).toHaveCount(series.length);
+  await contents.getByRole('link', { name: /Каталония/ }).click();
+  await expect(page.getByRole('heading', { name: 'Каталония', level: 1 })).toBeVisible();
+
+  const stories = page.getByRole('region', { name: 'Публикации серии' });
+  const titles = await stories.locator('.travel-row__title').allTextContents();
+  expect(titles.length).toBeGreaterThan(0);
+  const articles = await page.locator('main article h2').allTextContents();
+  expect(titles).toEqual(articles);
+  await stories.getByRole('link', { name: 'Между автономией и суверенитетом' }).click();
+  await expect(page).toHaveURL(/#between-autonomy-and-sovereignty$/);
 });
 
 test('About раскрывается и закрывается с клавиатуры', async ({ page }) => {
