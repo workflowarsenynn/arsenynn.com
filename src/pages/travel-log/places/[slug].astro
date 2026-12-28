@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../../components/travel-log/Layout.astro';
+import StoryBody from '../../../components/travel-log/StoryBody.astro';
+import { asset } from '../../../data/asset';
+import { formatPublishedAt, publishedSeries, storyPath, travelLog, type TravelSeries } from '../../../content/travel-log';
+
+export const getStaticPaths = (() =>
+  publishedSeries.map((item) => ({
+    params: { slug: item.slug }, props: { item },
+  }))) satisfies GetStaticPaths;
+const { item } = Astro.props as { item: TravelSeries };
+---
+<Layout title={item.title} description={item.stories[0].title}
+  crumbs={[{ label: travelLog.title, href: travelLog.path }]}>
+  <header class="travel-heading travel-heading--series">
+    <h1>{item.title}</h1>
+    {item.nativeTitle && <p class="travel-heading__native" lang={item.nativeTitle.language}>{item.nativeTitle.text}</p>}
+  </header>
+
+  <section class="travel-section travel-section--compact" aria-labelledby="series-contents">
+    <h2 id="series-contents">{travelLog.seriesContentsLabel}</h2>
+    <ol class="travel-list">
+      {item.stories.map((story, index) => (
+        <li>
+          <a class="travel-row travel-row--story" href={`#${story.slug}`}>
+            <span class="travel-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="travel-row__title">{story.title}</span>
+            <span class="travel-arrow" aria-hidden="true">↓</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="travel-series">
+    {item.stories.map((story, index) => (
+      <article id={story.slug} class="travel-series__article" aria-labelledby={`${story.slug}-title`}>
+        <header class="travel-story-head">
+          {story.publishedAt && <time class="meta" datetime={story.publishedAt}>{formatPublishedAt(story.publishedAt)}</time>}
+          <h2 id={`${story.slug}-title`}>{story.title}</h2>
+        </header>
+        <StoryBody story={story} priority={index === 0} />
+        <a class="action action--text" href={asset(storyPath(story.slug))}>
+          {travelLog.readStoryLabel} <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <nav class="travel-end" aria-label="Навигация по Travel Log">
+    <a class="action action--text" href={asset(travelLog.path)}>← {travelLog.allSeriesLabel}</a>
+  </nav>
+</Layout>

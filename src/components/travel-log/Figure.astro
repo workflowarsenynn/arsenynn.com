@@ -1,0 +1,22 @@
+---
+import { asset } from '../../data/asset';
+import type { TravelImage } from '../../content/travel-log';
+
+interface Props {
+  image: TravelImage;
+  priority?: boolean;
+  sizes?: string;
+}
+const {
+  image, priority = false, sizes = '(min-width: 72rem) 68rem, calc(100vw - 2.5rem)',
+} = Astro.props;
+const fallback = image.sources[image.sources.length - 1];
+const srcset = image.sources.map(({ url, width }) => `${asset(url)} ${width}w`).join(', ');
+---
+<figure class="travel-figure">
+  <img src={asset(fallback.url)} srcset={srcset} sizes={sizes}
+    width={image.width} height={image.height} alt={image.alt}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined}
+    decoding="async" />
+  {image.caption && <figcaption class="meta">{image.caption}</figcaption>}
+</figure>

@@ -1,0 +1,46 @@
+---
+import Layout from '../../components/travel-log/Layout.astro';
+import Figure from '../../components/travel-log/Figure.astro';
+import { asset } from '../../data/asset';
+import { introduction, publishedSeries, seriesPath, storyPath, travelLog } from '../../content/travel-log';
+
+const featuredSeries = publishedSeries[0];
+const opening = featuredSeries?.stories[0];
+const cover = opening?.media?.find((medium) => medium.kind === 'image');
+---
+<Layout>
+  <div class="travel-cover">
+    <header class="travel-cover__masthead">
+      <img class="travel-cover__mark" src={asset(travelLog.mark)} width="1024" height="1024" alt="" />
+      <h1>{travelLog.title}</h1>
+      <p class="travel-cover__description">{travelLog.description}</p>
+      <a class="action action--text" href={asset(storyPath(introduction.slug))}>{travelLog.introductionLabel} <span aria-hidden="true">→</span></a>
+    </header>
+
+    {featuredSeries && opening && cover && <a class="travel-cover__feature" href={asset(seriesPath(featuredSeries.slug))}>
+      <Figure image={cover} priority sizes="(min-width: 72rem) 42rem, (min-width: 48rem) 58vw, calc(100vw - 2.5rem)" />
+      <div class="travel-cover__caption">
+        <div>
+          <p class="meta">{featuredSeries.title}{featuredSeries.nativeTitle && <> <span aria-hidden="true">/</span> <span lang={featuredSeries.nativeTitle.language}>{featuredSeries.nativeTitle.text}</span></>}</p>
+          <h2>{opening.title}</h2>
+        </div>
+        <span class="travel-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>}
+  </div>
+
+  {publishedSeries.length > 0 && <section class="travel-section" aria-labelledby="travel-contents">
+    <h2 id="travel-contents">{travelLog.contentsLabel}</h2>
+    <ol class="travel-list">
+      {publishedSeries.map((item) => (
+        <li>
+          <a class="travel-row" href={asset(seriesPath(item.slug))}>
+            <span class="travel-row__title">{item.title}</span>
+            <span class="meta travel-row__detail">{travelLog.readSeriesLabel}</span>
+            <span class="travel-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>}
+</Layout>

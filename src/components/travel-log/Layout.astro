@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../SiteFooter.astro';
+import WorldBar from '../WorldBar.astro';
+import { travelLog } from '../../content/travel-log';
+import '../../styles/travel-log.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  crumbs?: { label: string; href: string }[];
+  article?: boolean;
+}
+
+const { title, description = travelLog.description, crumbs = [], article = false } = Astro.props;
+---
+<Base title={title ? `${title} — ${travelLog.title}` : `${travelLog.title} — @arsenynn`}
+  description={description} ogType={article ? 'article' : 'website'}>
+  <div class="travel">
+    <WorldBar crumbs={crumbs} />
+    <main class="container travel__main"><slot /></main>
+    <SiteFooter />
+  </div>
+</Base>

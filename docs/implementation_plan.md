@@ -1,5 +1,5 @@
 # Implementation Plan
-LastUpdated: 2026-11-25
+LastUpdated: 2026-12-28
 
 ## Todoist Sync
 - Sync: manual
@@ -32,6 +32,7 @@ LastUpdated: 2026-11-25
 - Stage: Build (первый мир: annFlow на сайте, индекс в проде на https://arsenynn.com, последняя фаза 50)
 - Направление задано `docs/Advisory/deep_research_and_implementation_direction.md`: оставить Astro и статику, развивать фазами, каждая фаза отдельным деплоем с точкой отката.
 - Сейчас на проде: hero с портретом, индекс из семи проектов по центру, главы @arsenynn играют на сайте со склада `workflowarsenynn/arsenynn-media`, работы workflow в таком же блоке, подкаст 2.5 в плеере YouTube, RU и /en/, только тёмная тема. Новая стадия: весь канал annFlow на сайте, 7 серий.
+- Travel Log: владелец согласовал публикацию вступления и первого материала «Каталонии». Общее оглавление показывает серии с опубликованными записями, оглавление серии показывает заголовки этих записей.
 - Передача проекта и рабочий цикл: `docs/handoff.md`.
 
 ## Rollback
@@ -120,9 +121,10 @@ LastUpdated: 2026-11-25
 - [ ] Владелец: создать `workflow@arsenynn.com`, `annflow@arsenynn.com`, `support@partyproto.com` по `docs/email_setup.md`, адреса уже на сайте с 2026-11-08 (фаза 50)
 - [ ] Владелец: проверить переводы annFlow, сделанные агентом
 - [ ] Записать установку Umami в документацию Without Streaming (runbook хоста радио)
-- [ ] Следующий мир по тому же образцу: выбрать проект, advisory советует @arsenynn
+- [ ] Пополнять Travel Log по мере выхода материалов. Оглавления собираются при публикации версии сайта.
 
 ## Risks
+- Оглавления Travel Log зависят от набора опубликованных материалов на сайте. Передача будущих публикаций из Telegram требует отдельной интеграции.
 - Генерация OG требует Chromium Playwright; тестовый и deploy workflow устанавливают его. После публикации Telegram может удерживать старую карточку до обновления через @WebpageBot.
 - Домен `arsenynn.quest` истекает 2026-11-15 (whois 2026-11-04, продления ещё нет): без него перестанут работать Listen и Website Party Protocol.
 - Огоньки зависят от публичной ленты t.me/s/: если Telegram не ответит при сборке, проект временно опустится в «тишину» до следующей пересборки.
@@ -134,6 +136,7 @@ LastUpdated: 2026-11-25
 ## Todoist Intake
 <!-- External Todoist active subtasks/descriptions that require review before becoming implementation work. -->
 <!-- Empty unless Todoist intake found new unresolved inputs or intake could not be completed. -->
+- 2026-12-28: read-only `mcp_connector_fallback`, локальный gate без токена. Статус найден, активных подзадач нет.
 - 2026-11-25: read-only MCP fallback, подзадач у `task:6hvH5GRVH9X75cCX` нет. Локальный gate недоступен в cloud-сессии. Todoist не изменён.
 - 2026-11-04: intake через `td` CLI (путь `mcp_connector_fallback` не понадобился, local gate без токена). Подзадач у `task:6hvH5GRVH9X75cCX` нет, новых вводных нет. Статус в Todoist не менялся: запись только по запросу владельца.
 

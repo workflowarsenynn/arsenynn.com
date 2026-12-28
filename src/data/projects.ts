@@ -22,6 +22,7 @@ export async function getProjects(locale: Locale = 'ru'): Promise<ProjectView[]>
       const lastActivity = dates.length ? new Date(Math.max(...dates.map((d) => d.getTime()))) : undefined;
       const d = e.data;
       // На /en/ подставляются английские тексты и подписи ссылок, структура та же.
+      const links = d.links.filter((link) => !link.locale || link.locale === locale);
       const localized =
         locale === 'en'
           ? {
@@ -29,12 +30,12 @@ export async function getProjects(locale: Locale = 'ru'): Promise<ProjectView[]>
               shortDescription: d.en.shortDescription,
               longDescription: d.en.longDescription,
               statusLabel: d.en.statusLabel ?? d.statusLabel,
-              links: d.links.map((l) => ({ ...l, label: l.labelEn ?? l.label })),
+              links: links.map((l) => ({ ...l, label: l.labelEn ?? l.label })),
               trial: d.trial && { ...d.trial, label: d.trial.labelEn, note: d.trial.noteEn },
               contents: d.contents?.map((c) => ({ ...c, title: c.titleEn ?? c.title, note: c.noteEn ?? c.note })),
               parts: d.parts?.map((p) => ({ ...p, label: p.labelEn })),
             }
-          : {};
+          : { links };
       return { id: e.id, ...d, ...localized, lastActivity, signal: signalFor(lastActivity, now) };
     }),
   );

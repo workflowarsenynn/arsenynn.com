@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../../components/travel-log/Layout.astro';
+import StoryBody from '../../../components/travel-log/StoryBody.astro';
+import { asset } from '../../../data/asset';
+import { formatPublishedAt, introduction, publishedSeries, seriesPath, storyPath, travelLog, type TravelSeries, type TravelStory } from '../../../content/travel-log';
+
+interface Props {
+  story: TravelStory;
+  item?: TravelSeries;
+  previous?: TravelStory;
+  next?: TravelStory;
+}
+
+export const getStaticPaths = (() => [
+  { params: { slug: introduction.slug }, props: { story: introduction } },
+  ...publishedSeries.flatMap((item) => item.stories.map((story, i) => ({
+    params: { slug: story.slug },
+    props: { item, story, previous: item.stories[i - 1], next: item.stories[i + 1] },
+  }))),
+]) satisfies GetStaticPaths;
+const { story, item, previous, next } = Astro.props;
+const firstSeries = publishedSeries[0];
+const crumbs = [{ label: travelLog.title, href: travelLog.path }];
+if (item) crumbs.push({ label: item.title, href: seriesPath(item.slug) });
+---
+<Layout title={story.title} description={story.paragraphs?.[0] ?? story.title} crumbs={crumbs} article>
+  <article>
+    <header class="travel-heading travel-heading--article">
+      {story.publishedAt && <time class="meta" datetime={story.publishedAt}>{formatPublishedAt(story.publishedAt)}</time>}
+      <h1>{story.title}</h1>
+    </header>
+    <StoryBody story={story} showIdentity={!item} priority />
+  </article>
+  <nav class="travel-end travel-end--article" aria-label="Навигация по публикациям">
+    {previous && <a class="action action--text" href={asset(storyPath(previous.slug))}>← {previous.title}</a>}
+    {item ? (
+      <a class="action action--text" href={asset(seriesPath(item.slug))}>← {travelLog.contentsLabel} серии</a>
+    ) : (
+      <a class="action action--text" href={asset(travelLog.path)}>← {travelLog.allSeriesLabel}</a>
+    )}
+    {next && <a class="action action--text" href={asset(storyPath(next.slug))}>{next.title} →</a>}
+    {!item && firstSeries && <a class="action action--text" href={asset(seriesPath(firstSeries.slug))}>{firstSeries.title} →</a>}
+  </nav>
+</Layout>

@@ -575,14 +575,15 @@
   title: Travel Log
   tags:
     - places
-    - stories
+    - politics
     - memory
     - literature
-  shortDescription: Места, истории и то, что остаётся после дороги.
-  status: coming-soon
-  statusLabel: Coming soon
-  links: []
+  shortDescription: Путешествия, политика и историческая память.
+  status: active
+  links:
+    - { label: Читать Travel Log, url: /travel-log/, type: site, locale: ru, primary: true }
+  mark: { src: /travel-log/emblem.svg, width: 1024, height: 1024 }
   en:
     shortDescription: "Places, stories, and what remains after the journey."
     statusLabel: Coming soon
-  detailPageEnabled: false
+  detailPageEnabled: true
