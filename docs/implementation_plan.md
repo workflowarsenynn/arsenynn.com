@@ -32,7 +32,7 @@ LastUpdated: 2026-12-28 07:22 MSK
 - Stage: Build (первый мир: annFlow на сайте, индекс в проде на https://arsenynn.com, последняя фаза 50)
 - Направление задано `docs/Advisory/deep_research_and_implementation_direction.md`: оставить Astro и статику, развивать фазами, каждая фаза отдельным деплоем с точкой отката.
 - Сейчас на проде: hero с портретом, индекс из семи проектов по центру, главы @arsenynn играют на сайте со склада `workflowarsenynn/arsenynn-media`, работы workflow в таком же блоке, подкаст 2.5 в плеере YouTube, RU и /en/, только тёмная тема. Новая стадия: весь канал annFlow на сайте, 7 серий.
-- Travel Log: на проде вступление и первый материал «Каталонии»; в карточке проекта на главной есть Telegram, About и лента серий. Публичное оглавление показывает только серии с вышедшими публикациями: будущие темы держатся в секрете до первой публикации.
+- Travel Log: на проде вступление и материалы «Каталонии» — «Между автономией и суверенитетом» и «География представлений» (30.12.2026, два видео и фото); в карточке проекта на главной есть Telegram, About и лента серий. Публичное оглавление показывает только серии с вышедшими публикациями: будущие темы держатся в секрете до первой публикации.
 - Передача проекта и рабочий цикл: `docs/handoff.md`.
 
 ## Rollback
@@ -135,6 +135,7 @@ LastUpdated: 2026-12-28 07:22 MSK
 
 ## Todoist Intake
 <!-- External Todoist active subtasks/descriptions that require review before becoming implementation work. -->
+- 2026-12-30: локальный gate вернул `todoist_token_missing`; read-only fallback не подтвердил новые требования — intake частичный (warning), Todoist не изменялся.
 <!-- Empty unless Todoist intake found new unresolved inputs or intake could not be completed. -->
 - 2026-12-28: read-only `mcp_connector_fallback`, локальный gate без токена. Статус найден, активных подзадач нет.
 - 2026-11-25: read-only MCP fallback, подзадач у `task:6hvH5GRVH9X75cCX` нет. Локальный gate недоступен в cloud-сессии. Todoist не изменён.

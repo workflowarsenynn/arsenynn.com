@@ -74,11 +74,51 @@ const catalonia: TravelSeries = {
   slug: 'catalonia',
   title: 'Каталония',
   nativeTitle: { text: 'Catalunya', language: 'ca' },
-  stories: [{
-    slug: 'between-autonomy-and-sovereignty',
-    title: 'Между автономией и суверенитетом',
-    media: [featureImage],
-  }],
+  stories: [
+    {
+      slug: 'between-autonomy-and-sovereignty',
+      title: 'Между автономией и суверенитетом',
+      media: [featureImage],
+    },
+    {
+      slug: 'geography-of-representations',
+      publishedAt: '2026-12-30T17:38:43+03:00',
+      title: 'География представлений',
+      paragraphs: [
+        'Нам свойственно мыслить в категориях абсолютного, имея при этом весьма локальный опыт существования.',
+        'Каталония является частью испанского государства, располагая собственным парламентом, правительством и значительной законодательной самостоятельностью.',
+        'Вопрос лишь в том, в какой степени наши представления о природе власти являются результатом осмысления, а в какой степени результатом привычки.',
+      ],
+      media: [
+        {
+          kind: 'video',
+          src: '/travel-log/catalonia-geography-1.mp4',
+          poster: '/travel-log/catalonia-geography-1.webp',
+          width: 720,
+          height: 1278,
+          label: 'Видео из публикации «География представлений»',
+        },
+        {
+          kind: 'video',
+          src: '/travel-log/catalonia-geography-2.mp4',
+          poster: '/travel-log/catalonia-geography-2.webp',
+          width: 720,
+          height: 1278,
+          label: 'Видео из публикации «География представлений»',
+        },
+        {
+          kind: 'image',
+          sources: [360, 540, 720].map((width) => ({
+            url: `/travel-log/catalonia-geography-photo-${width}.webp`,
+            width,
+          })),
+          width: 720,
+          height: 1280,
+          alt: 'Фотография из публикации «География представлений».',
+        },
+      ],
+    },
+  ],
 };
 
 // stories содержит только материалы, открытые для публикации на сайте.

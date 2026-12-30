@@ -88,9 +88,11 @@ test('оглавления Travel Log ведут к сериям и опубли
 
   const stories = page.getByRole('region', { name: 'Публикации серии' });
   const storyTitles = await stories.locator('.travel-row__title').allTextContents();
-  expect(storyTitles.length).toBeGreaterThan(0);
+  expect(storyTitles).toEqual(['Между автономией и суверенитетом', 'География представлений']);
   const articles = await page.locator('main article h2').allTextContents();
   expect(storyTitles).toEqual(articles);
+  await expect(page.locator('#geography-of-representations video')).toHaveCount(2);
+  await expect(page.locator('#geography-of-representations img')).toHaveCount(1);
   await stories.getByRole('link', { name: 'Между автономией и суверенитетом' }).click();
   await expect(page).toHaveURL(/#between-autonomy-and-sovereignty$/);
 });
