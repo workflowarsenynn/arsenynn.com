@@ -1,9 +1,40 @@
 # Decisions Log
-LastUpdated: 2026-12-30 19:18 МСК
+LastUpdated: 2026-12-30 22:55 MSK
 
 Этот файл хранит историю проекта: важные решения, изменения подхода, причины архитектурных поворотов, rejected options, runtime findings и выводы, которые помогают понять, как проект развивался.
 
 Записи идут в обратном хронологическом порядке: новые сверху.
+
+---
+
+## 2026-12-30 — Автосинхронизация постов «Бессмысленности и скоротечности»
+
+**Type:** decision
+**Project:** arsenynn.com
+**Status:** accepted by owner
+**Related files:** `scripts/telegram/sync-bessmislennost.mjs`, `scripts/telegram/fetch-bessmislennost.py`, `scripts/telegram/install-bessmislennost-sync.sh`, `src/content/stream/bessmislennost.json`, `public/media/bis/`, `tests/site.spec.ts`
+
+### Context
+В `ann_bot_2.0/database/content.json` накопилось 214 записей с `channel: "bessmislennost"`, а на сайте в `src/content/stream/bessmislennost.json` было 157: не хватало 57 постов, включая старые `339`–`2005` из backfill и новые `4345`–`4948`. Владелец попросил добавить недостающие посты без дублей и сделать так, чтобы новые записи с `channel: "bessmislennost"` автоматически попадали на сайт.
+
+### Decision
+- Все недостающие 57 постов добавлены в манифест и медиа `public/media/bis/`; дедупликация по номеру Telegram-поста из ссылки `t.me/bessmislennost/<id>`, порядок манифеста — по убыванию id.
+- Добавлен идемпотентный скрипт `scripts/telegram/sync-bessmislennost.mjs`: читает `content.json`, берёт только отсутствующие id, скачивает оригиналы через `scripts/telegram/fetch-bessmislennost.py` (Telethon на временной копии сессии ann_bot, чтобы не конфликтовать с работающим ботом за SQLite lock), сжимает ffmpeg/`cwebp` в прежние форматы и очищает текст по тем же правилам (хэштеги и подпись канала, fallback на `title`).
+- Форматы совпадают с первым переносом: видео до 720×1000, CRF 28, 30 fps, AAC 96k + WebP-постер; изображения WebP до 1080 px; аудио m4a AAC 96k; текст без медиа.
+- Полная автоматизация: LaunchAgent `com.arsenynn.bessmislennost-sync` (`scripts/telegram/install-bessmislennost-sync.sh`) срабатывает по `WatchPaths` на `content.json` и раз в 5 минут. В режиме `--auto` скрипт проверяет ветку `main`, делает `git fetch`, при чистом дереве fast-forward, коммитит только манифест и новые файлы `public/media/bis/` и пушит `origin main` без force; при грязном дереве или divergence пропускает запуск. Обычный deploy публикует сайт.
+- Тесты больше не хардкодят 157: количество берётся из манифеста, поэтому рост списка не ломает Playwright.
+
+### Alternatives / rejected options
+- Ручной перенос каждого нового поста: не отвечает требованию «сразу на сайт».
+- GitHub Actions с чтением внешнего `content.json`: репозиторий не видит локальный файл и Telethon-сессию ann_bot; локальный LaunchAgent использует существующие пути и авторизацию.
+- Telegram-виджет iframe вместо своих файлов: чужой скрипт, большие видео не играют, уже отклонён в первом переносе.
+- Полностью перегенерировать манифест из `content.json`: риск перезаписать ручные правки существующих записей; скрипт только дописывает отсутствующие id.
+
+### Consequences
+- На сайте 214 случайных постов, новые появляются после ближайшего срабатывания LaunchAgent и deploy (обычно 1–3 минуты).
+- Автоматизация работает, пока Mac Studio включён и сессия ann_bot авторизована; если сессия истекла или пути анн-бота изменились, скрипт пишет ошибку в лог и не ломает сайт (`--auto` пропускает коммит при грязном дереве).
+- Каждый новый видео-пост увеличивает вес репозитория и время deploy; при приближении к лимиту Pages медиа надо переносить на внешний склад/R2, меняя только пути в манифесте.
+- При смене расположения сайта или ann_bot нужно перезапустить `scripts/telegram/install-bessmislennost-sync.sh`.
 
 ---
 

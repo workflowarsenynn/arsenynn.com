@@ -1,5 +1,87 @@
 [
  {
+  "post": 4948,
+  "text": "Отстань уже от музыки",
+  "date": "25 декабря 2026",
+  "kind": "image",
+  "src": "/media/bis/4948.webp",
+  "w": 586,
+  "h": 1080
+ },
+ {
+  "post": 4926,
+  "text": "Мне кажется ты этот",
+  "date": "23 декабря 2026",
+  "kind": "image",
+  "src": "/media/bis/4926.webp",
+  "w": 1080,
+  "h": 856
+ },
+ {
+  "post": 4914,
+  "text": "Все еще",
+  "date": "20 декабря 2026",
+  "kind": "image",
+  "src": "/media/bis/4914.webp",
+  "w": 953,
+  "h": 1080
+ },
+ {
+  "post": 4841,
+  "text": "Музыка моя меня",
+  "date": "24 ноября 2026",
+  "kind": "image",
+  "src": "/media/bis/4841.webp",
+  "w": 800,
+  "h": 420
+ },
+ {
+  "post": 4778,
+  "text": "50 загадок",
+  "date": "13 ноября 2026",
+  "kind": "image",
+  "src": "/media/bis/4778.webp",
+  "w": 906,
+  "h": 1080
+ },
+ {
+  "post": 4739,
+  "text": "Невозможно уже",
+  "date": "9 ноября 2026",
+  "kind": "image",
+  "src": "/media/bis/4739.webp",
+  "w": 691,
+  "h": 1080
+ },
+ {
+  "post": 4590,
+  "text": "Прийди в себя",
+  "date": "20 сентября 2026",
+  "kind": "video",
+  "src": "/media/bis/4590.mp4",
+  "poster": "/media/bis/4590.webp",
+  "w": 720,
+  "h": 354
+ },
+ {
+  "post": 4581,
+  "text": "Главная проблема не отсутствие ответов. Главная проблема найти их в annFlow\n💻 annFlow",
+  "date": "15 сентября 2026",
+  "kind": "image",
+  "src": "/media/bis/4581.webp",
+  "w": 611,
+  "h": 1080
+ },
+ {
+  "post": 4345,
+  "text": "Страшно блин",
+  "date": "16 июня 2026",
+  "kind": "image",
+  "src": "/media/bis/4345.webp",
+  "w": 775,
+  "h": 1080
+ },
+ {
   "post": 4305,
   "text": "Пустырник на спирту",
   "date": "6 мая 2026",
@@ -286,6 +368,25 @@
   "h": 906
  },
  {
+  "post": 2005,
+  "text": "Может тебе наебнуть че-то надо?",
+  "date": "8 октября 2025",
+  "kind": "video",
+  "src": "/media/bis/2005.mp4",
+  "poster": "/media/bis/2005.webp",
+  "w": 562,
+  "h": 1000
+ },
+ {
+  "post": 1908,
+  "text": "Культурные программы",
+  "date": "27 сентября 2025",
+  "kind": "image",
+  "src": "/media/bis/1908.webp",
+  "w": 1080,
+  "h": 874
+ },
+ {
   "post": 1866,
   "text": "Black cap.\nСкоротечность — это единственная сила, которая может заставить что-то появиться. Но она же и та, что способна уничтожить возможность появления.\nПоэтому своевременность и есть главная форма правды. Не потому, что она рациональна, а потому, что она единственная. Всё, что не сделано вовремя, перестаёт быть твоим. Вещи становятся чужими, даже если они остались у тебя в руках.\n«Black cap» написана в середине десятых, это демо записано в 2019-м. Но в итоге так и не случилось. И в этом нет трагедии, есть лишь подтверждение выведенного мной закона: «Срок реализации любых идей минимален: они сгорают со временем вместе с атмосферой».\nБессмысленность и скоротечность здесь вновь сходятся как противовесы. Первое делает вещи настоящими, потому что они лишены утилитарного смысла. Второе — определяет, появятся ли они вообще. Но иногда скоротечность становится уничтожением. Это как запись на магнитной ленте: чуть дольше тянешь — и шум стирает сигнал — то есть один из противовесов берёт верх. Либо бессмысленность, где не рождается ничего. Либо скоротечность, которая заставляет сделать пустое или вовсе сжигает возможность появления.\nСпасибо тем, кто участвовал в процессе: Рустаму, Дмитрию Михайлину, Алексу Гроу, Сергею Обитоцкому и всем, кто когда-то играл эту песню, переигрывал её, пел, напевал и делал её живой. А также Евгению Мироненко, которого уже нет с нами.",
   "date": "10 сентября 2025",
@@ -329,6 +430,16 @@
   "src": "/media/bis/1819.webp",
   "w": 1032,
   "h": 438
+ },
+ {
+  "post": 1792,
+  "text": "I left it there",
+  "date": "10 мая 2025",
+  "kind": "video",
+  "src": "/media/bis/1792.mp4",
+  "poster": "/media/bis/1792.webp",
+  "w": 720,
+  "h": 406
  },
  {
   "post": 1784,
@@ -511,6 +622,12 @@
   "h": 394
  },
  {
+  "post": 1251,
+  "text": "Зато теперь есть хештеги",
+  "date": "30 сентября 2024",
+  "kind": "text"
+ },
+ {
   "post": 1226,
   "text": "Граффити рисуете?",
   "date": "28 сентября 2024",
@@ -625,6 +742,15 @@
   "h": 669
  },
  {
+  "post": 1133,
+  "text": "Свадьба\nHABAROVY",
+  "date": "15 мая 2024",
+  "kind": "image",
+  "src": "/media/bis/1133.webp",
+  "w": 763,
+  "h": 1080
+ },
+ {
   "post": 1132,
   "text": "Тебе надо туда",
   "date": "29 апреля 2024",
@@ -661,6 +787,25 @@
   "h": 594
  },
  {
+  "post": 1099,
+  "text": "Вчера я был на студии в момент терракта, окна которой выходили на крокус.\nДалее ехал в центр с таксистом, который хвастался непронумерованным огнестрельным, проезжая редкий пост полиции в эту ночь",
+  "date": "23 марта 2024",
+  "kind": "video",
+  "src": "/media/bis/1099.mp4",
+  "poster": "/media/bis/1099.webp",
+  "w": 720,
+  "h": 306
+ },
+ {
+  "post": 1098,
+  "text": "Я пытался",
+  "date": "20 марта 2024",
+  "kind": "image",
+  "src": "/media/bis/1098.webp",
+  "w": 800,
+  "h": 498
+ },
+ {
   "post": 1086,
   "text": "civilization 0",
   "date": "16 марта 2024",
@@ -678,6 +823,24 @@
   "src": "/media/bis/1085.webp",
   "w": 827,
   "h": 447
+ },
+ {
+  "post": 1064,
+  "text": "Не говори",
+  "date": "7 марта 2024",
+  "kind": "image",
+  "src": "/media/bis/1064.webp",
+  "w": 800,
+  "h": 156
+ },
+ {
+  "post": 1058,
+  "text": "Сижу",
+  "date": "29 февраля 2024",
+  "kind": "image",
+  "src": "/media/bis/1058.webp",
+  "w": 800,
+  "h": 299
  },
  {
   "post": 1057,
@@ -724,6 +887,173 @@
   "src": "/media/bis/1016.m4a"
  },
  {
+  "post": 1015,
+  "text": "R40\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "image",
+  "src": "/media/bis/1015.webp",
+  "w": 1080,
+  "h": 608
+ },
+ {
+  "post": 1014,
+  "text": "R39\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "image",
+  "src": "/media/bis/1014.webp",
+  "w": 1080,
+  "h": 608
+ },
+ {
+  "post": 1013,
+  "text": "R38\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "image",
+  "src": "/media/bis/1013.webp",
+  "w": 1080,
+  "h": 608
+ },
+ {
+  "post": 1012,
+  "text": "R37\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1012.mp4",
+  "poster": "/media/bis/1012.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1011,
+  "text": "R36\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1011.mp4",
+  "poster": "/media/bis/1011.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1010,
+  "text": "R35\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1010.mp4",
+  "poster": "/media/bis/1010.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1009,
+  "text": "R34\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1009.mp4",
+  "poster": "/media/bis/1009.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1008,
+  "text": "R33\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1008.mp4",
+  "poster": "/media/bis/1008.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1007,
+  "text": "R32\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1007.mp4",
+  "poster": "/media/bis/1007.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1006,
+  "text": "R31\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1006.mp4",
+  "poster": "/media/bis/1006.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1005,
+  "text": "R30\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1005.mp4",
+  "poster": "/media/bis/1005.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1004,
+  "text": "R29\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1004.mp4",
+  "poster": "/media/bis/1004.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1003,
+  "text": "R28\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1003.mp4",
+  "poster": "/media/bis/1003.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1002,
+  "text": "R27\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1002.mp4",
+  "poster": "/media/bis/1002.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1001,
+  "text": "R26\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1001.mp4",
+  "poster": "/media/bis/1001.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 1000,
+  "text": "R25\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/1000.mp4",
+  "poster": "/media/bis/1000.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 999,
+  "text": "R24\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/999.mp4",
+  "poster": "/media/bis/999.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
   "post": 998,
   "text": "R23\nReflection",
   "date": "7 февраля 2024",
@@ -732,6 +1062,25 @@
   "poster": "/media/bis/998.webp",
   "w": 562,
   "h": 1000
+ },
+ {
+  "post": 997,
+  "text": "R22\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/997.mp4",
+  "poster": "/media/bis/997.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 996,
+  "text": "R21\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "image",
+  "src": "/media/bis/996.webp",
+  "w": 499,
+  "h": 1080
  },
  {
   "post": 995,
@@ -764,12 +1113,92 @@
   "h": 406
  },
  {
+  "post": 992,
+  "text": "R17\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/992.mp4",
+  "poster": "/media/bis/992.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 991,
+  "text": "R15\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/991.mp4",
+  "poster": "/media/bis/991.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 989,
+  "text": "R14\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/989.mp4",
+  "poster": "/media/bis/989.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 988,
+  "text": "R13\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/988.mp4",
+  "poster": "/media/bis/988.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 987,
+  "text": "R12\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/987.mp4",
+  "poster": "/media/bis/987.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 986,
+  "text": "R11\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/986.mp4",
+  "poster": "/media/bis/986.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
   "post": 985,
   "text": "R10\nReflection",
   "date": "7 февраля 2024",
   "kind": "video",
   "src": "/media/bis/985.mp4",
   "poster": "/media/bis/985.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 984,
+  "text": "R9\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/984.mp4",
+  "poster": "/media/bis/984.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 983,
+  "text": "R8\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/983.mp4",
+  "poster": "/media/bis/983.webp",
   "w": 720,
   "h": 406
  },
@@ -782,6 +1211,26 @@
   "poster": "/media/bis/982.webp",
   "w": 462,
   "h": 1000
+ },
+ {
+  "post": 980,
+  "text": "R6\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/980.mp4",
+  "poster": "/media/bis/980.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 979,
+  "text": "R5\nReflection",
+  "date": "7 февраля 2024",
+  "kind": "video",
+  "src": "/media/bis/979.mp4",
+  "poster": "/media/bis/979.webp",
+  "w": 720,
+  "h": 406
  },
  {
   "post": 978,
@@ -870,6 +1319,25 @@
   "src": "/media/bis/915.webp",
   "w": 736,
   "h": 358
+ },
+ {
+  "post": 912,
+  "text": "Хуя ты тут все позакрывал",
+  "date": "14 декабря 2023",
+  "kind": "video",
+  "src": "/media/bis/912.mp4",
+  "poster": "/media/bis/912.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 909,
+  "text": "Сегодня мне сказали, что бабушка из видео умерла этим летом.\nВсе это время, я думал, что это я ее убил, потому что ее никто не видел после съемки.\nНо съемка была в сентябре, а не летом.\nПоэтому сегодня камень с моей души упал.\nНо в любом случае, я считаю, что она была похожа на нас, так как не каждый за пол года перед смертью согласится на такую хуйню от левого чувака.\nРест энд пис.\nЗвали ее Зинаида.",
+  "date": "10 декабря 2023",
+  "kind": "image",
+  "src": "/media/bis/909.webp",
+  "w": 499,
+  "h": 1080
  },
  {
   "post": 897,
@@ -1038,6 +1506,16 @@
   "h": 388
  },
  {
+  "post": 547,
+  "text": "Как замечательно",
+  "date": "29 июля 2023",
+  "kind": "video",
+  "src": "/media/bis/547.mp4",
+  "poster": "/media/bis/547.webp",
+  "w": 562,
+  "h": 1000
+ },
+ {
   "post": 533,
   "text": "В общем мне теперь посвящена часть главы книги",
   "date": "7 июня 2023",
@@ -1054,6 +1532,25 @@
   "src": "/media/bis/511.webp",
   "w": 827,
   "h": 353
+ },
+ {
+  "post": 498,
+  "text": "Backstage podcast",
+  "date": "6 июня 2023",
+  "kind": "video",
+  "src": "/media/bis/498.mp4",
+  "poster": "/media/bis/498.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 476,
+  "text": "The end\nBackstage podcast",
+  "date": "4 июня 2023",
+  "kind": "image",
+  "src": "/media/bis/476.webp",
+  "w": 415,
+  "h": 1080
  },
  {
   "post": 475,
@@ -1085,6 +1582,15 @@
   "h": 1000
  },
  {
+  "post": 467,
+  "text": "Backstage podcast",
+  "date": "7 мая 2023",
+  "kind": "image",
+  "src": "/media/bis/467.webp",
+  "w": 1080,
+  "h": 499
+ },
+ {
   "post": 458,
   "text": "Я не знаю теперь, что тебе тут советовать",
   "date": "27 апреля 2023",
@@ -1105,6 +1611,13 @@
   "textEn": "let me tell you a bit about one interesting character in my life\nin october 2021, at a moment when i had burned out on music and got lost in this world, i decided i needed to live a little, find myself and feel things that would help me creatively. i started by looking for a new job, and that led me to an organisation where there was one interesting guy\nat first he seemed like a madman who had escaped from a psych ward, because on the very first day he made the whole office smoke roll-ups, buying the tobacco and everything else with his own money, and the butts had to be thrown into a bottle, and a 6 litre bottle at that had to be filled, and the most interesting thing is that he never told anyone why we were doing it and generally hated being asked \"why\", talking to him wasn't easy, as if you were speaking to a permanently stoned guy nobody could understand\nafter a while i started living at that same organisation and began seeing him regularly every 2 days, and every month everyone expected new projects from him that were as strange as possible, and of course he didn't say why we were doing it, but after a while we didn't care anymore\nthis video is one of the big projects he put quite a bit of money into, but above all time, i don't think any writer wrote their book for as long as he shot material in different parts of the world for a video lasting less than four minutes\nbtw his name is arseny, and this is his channel with his junkie projects: t.me/arsenynn\np.s. btw i'm in there too"
  },
  {
+  "post": 407,
+  "text": "Аудиозапись о бессмысленности",
+  "date": "26 марта 2023",
+  "kind": "audio",
+  "src": "/media/bis/407.m4a"
+ },
+ {
   "post": 402,
   "text": "Полнолуние или тупица",
   "date": "26 марта 2023",
@@ -1122,6 +1635,16 @@
   "poster": "/media/bis/400.webp",
   "w": 462,
   "h": 1000
+ },
+ {
+  "post": 399,
+  "text": "Я проснулся только для этого",
+  "date": "25 марта 2023",
+  "kind": "video",
+  "src": "/media/bis/399.mp4",
+  "poster": "/media/bis/399.webp",
+  "w": 720,
+  "h": 406
  },
  {
   "post": 391,
@@ -1167,6 +1690,26 @@
   "kind": "video",
   "src": "/media/bis/341.mp4",
   "poster": "/media/bis/341.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 340,
+  "text": "Backstage podcast",
+  "date": "4 марта 2023",
+  "kind": "video",
+  "src": "/media/bis/340.mp4",
+  "poster": "/media/bis/340.webp",
+  "w": 720,
+  "h": 406
+ },
+ {
+  "post": 339,
+  "text": "Backstage podcast",
+  "date": "2 марта 2023",
+  "kind": "video",
+  "src": "/media/bis/339.mp4",
+  "poster": "/media/bis/339.webp",
   "w": 720,
   "h": 406
  },

@@ -1,5 +1,5 @@
 # CLAUDE.md
-LastUpdated: 2026-11-07 00:30 MSK
+LastUpdated: 2026-12-30 22:55 MSK
 
 ## Project
 Личный сайт arsenynn.com: mobile-first индекс семи проектов @arsenynn для людей, открывающих ссылку с телефона. У annFlow есть свой мир: весь канал на сайте.
@@ -26,11 +26,12 @@ MVP собран, структура в `docs/architecture.md`.
 - сборка с проверкой типов: `npm run build` (результат в `dist/`)
 - OG image, apple-touch-icon и favicon.ico: `NODE_PATH=$(npm root -g) node scripts/render-images.mjs`
 - импорт новых постов annFlow: `node scripts/telegram/import-channel.mjs`, результат смотреть в diff, перевод новой заметки положить в `src/content/annflow/en/`
+- синхронизация случайных постов «Бессмысленности»: `node scripts/telegram/sync-bessmislennost.mjs --dry-run` (проверка) или `node scripts/telegram/sync-bessmislennost.mjs --auto`; LaunchAgent ставится `scripts/telegram/install-bessmislennost-sync.sh` и следит за `ann_bot_2.0/database/content.json`
 - векторизовать одноцветный логотип: `python3 scripts/trace-logo.py <in> public/logos/<slug>.svg '#hex'`
 - тесты: `npm test` (Playwright + axe против `astro preview`, нужна сборка). В облачной сессии Claude: `PW_CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npm test`. В CI их запускает `.github/workflows/test.yml`. Локально: `npx playwright install chromium`; в worktree внутри `.claude/` сборка падает, см. `docs/handoff.md` раздел 7
 
 ## Code style
-- Контент и URL только в `src/content/` и `src/data/site.ts`, никогда в компонентах.
+- Контент и URL только в `src/content/` и `src/data/site.ts`, никогда в компонентах; исключение — автоматическая синхронизация случайных постов «Бессмысленности» из `ann_bot_2.0/database/content.json` скриптом `scripts/telegram/sync-bessmislennost.mjs`.
 - Цвета и отступы только через токены.
 - Минимум JavaScript: пять маленьких скриптов, About, плеер глав, случайные посты, окно радио и метрики, без `client:*`.
 - Стили сначала для телефона, расширение через `min-width`.

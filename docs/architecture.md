@@ -1,5 +1,5 @@
 # Architecture
-LastUpdated: 2026-11-06 22:24 MSK
+LastUpdated: 2026-12-30 22:55 MSK
 
 Статус: MVP реализован по этой архитектуре. Требования и их причины находятся в `docs/brief.md`, здесь только технические решения.
 
@@ -107,6 +107,8 @@ type Project = {
 - Радио: `RadioFrame.astro`, адрес в поле `radio` проекта, iframe с сайтом эфира получает адрес, когда окно у экрана.
 - Работы workflow: тот же блок, список `src/content/stream/workflow.json`. Файлы частью на складе, частью в `public/media/workflow/`: склад заполнен.
 - Случайные посты: `PostStream.astro`, `src/scripts/stream.ts`, список `src/content/stream/bessmislennost.json` отдаётся как `/stream/bessmislennost.json`, файлы в `public/media/bis/`. Включается полем `stream` в `projects.yaml`.
+- Автосинхронизация случайных постов: `scripts/telegram/sync-bessmislennost.mjs` читает записи с `channel: "bessmislennost"` из `ann_bot_2.0/database/content.json`, добавляет только посты, которых ещё нет в списке по номеру Telegram-поста. Оригиналы медиа скачивает `scripts/telegram/fetch-bessmislennost.py` через Telethon на приватной копии сессии ann_bot (живой бот держит SQLite-сессию открытой), затем ffmpeg/`cwebp` готовят те же форматы: видео до 720×1000, CRF 28, 30 fps, AAC 96k и постер WebP; картинки — WebP до 1080 px; аудио — m4a AAC 96k. Текст очищается от хэштегов и подписи канала, дата берётся из Telegram, при пустой подписи остаётся `title` из `content.json`.
+- Запуск по расписанию: LaunchAgent `com.arsenynn.bessmislennost-sync` (`scripts/telegram/install-bessmislennost-sync.sh`) следит за `content.json` (`WatchPaths`) и дополнительно запускается раз в 5 минут. С `--auto` скрипт проверяет ветку `main`, делает `git fetch`, fast-forward только при чистом дереве, коммитит только манифест и новые файлы `public/media/bis/` и пушит в `origin main` без force; при грязном дереве или divergence пропускает запуск. Push запускает обычный deploy. Логи: `~/Library/Logs/arsenynn-bessmislennost-sync.log` и `.err.log`.
 - Плеер: `VideoPlayer.astro` и `src/scripts/player.ts`. Строка главы или работы с `youtube` получает `data-video`, скрипт открывает `<dialog>` и создаёт iframe по нажатию. Без JS это ссылка на Telegram. Адреса провайдера в `site.video`.
 
 ## Languages

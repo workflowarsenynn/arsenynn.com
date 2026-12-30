@@ -1,5 +1,5 @@
 # AGENTS.md
-LastUpdated: 2026-11-04 23:45 MSK
+LastUpdated: 2026-12-30 22:55 MSK
 > Этот файл читается AI Coding Agent перед началом работы.
 
 ## Project
@@ -33,6 +33,7 @@ LastUpdated: 2026-11-04 23:45 MSK
 - `npm run build` — генерация RU/EN OG PNG, `astro check` и статическая сборка в `dist/`
 - `npm test` — Playwright + axe: 10 ширин, ссылки без About, About с клавиатуры, без JS, reduced motion, 404, нет serious/critical нарушений axe
 - `npm run render:og` — перегенерировать RU/EN OG PNG; `node scripts/render-images.mjs` — также обновить favicon и apple-touch-icon.
+- `node scripts/telegram/sync-bessmislennost.mjs [--dry-run|--auto]` — досинхронизировать новые посты «Бессмысленности» из `ann_bot_2.0/database/content.json`; `scripts/telegram/install-bessmislennost-sync.sh` — установить/обновить LaunchAgent автосинхронизации.
 - `python3 scripts/trace-logo.py <in> public/logos/<slug>.svg '#hex'` — векторизовать одноцветный логотип (нужен `pip install potracer`)
 
 Проверка документации:
@@ -41,7 +42,7 @@ LastUpdated: 2026-11-04 23:45 MSK
 ## Rules
 - Перед любыми правками UI прочитать нужные разделы `docs/brief.md`. При конфликте действуют приоритеты из раздела 52: читаемое важнее красивого, mobile важнее desktop.
 - Порядок работы: UX → hierarchy → typography → spacing → responsive → content → visual personality.
-- Контент и URL только в `src/content/` и `src/data/site.ts`, никогда в компонентах. Посты Telegram попадают на сайт через импорт и ревью в Git, не автоматическим зеркалом. Схема `src/content.config.ts` останавливает сборку при ошибке в данных.
+- Контент и URL только в `src/content/` и `src/data/site.ts`, никогда в компонентах. Посты Telegram попадают на сайт через импорт и ревью в Git, не автоматическим зеркалом; исключение — случайные посты «Бессмысленности»: их по `channel=bessmislennost` автоматически досинхронизирует `scripts/telegram/sync-bessmislennost.mjs` из `ann_bot_2.0/database/content.json`. Схема `src/content.config.ts` останавливает сборку при ошибке в данных.
 - Основные ссылки проекта всегда доступны без раскрытия About.
 - Любой изменённый интерфейс проверять в браузере на 320, 390 и 430 px и на desktop: нет горизонтального скролла, текст не меньше 14 px, touch target не меньше 44 px.
 - Цвета и отступы брать из design tokens, не вводить новые токены без необходимости.

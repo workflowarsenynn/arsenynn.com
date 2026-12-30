@@ -5,6 +5,9 @@ import { readFileSync } from 'node:fs';
 const annflowChannel: { series: { slug: string }[] } = JSON.parse(
   readFileSync(new URL('../src/content/annflow/channel.json', import.meta.url), 'utf8'),
 );
+const bessStream: unknown[] = JSON.parse(
+  readFileSync(new URL('../src/content/stream/bessmislennost.json', import.meta.url), 'utf8'),
+);
 
 // Матрица ширин из advisory (Claude Code implementation brief, TESTS).
 const viewports = [
@@ -295,7 +298,7 @@ test.describe('случайные посты «Бессмысленности»'
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(calls).toEqual([]);
     const list = await (await request.get('/stream/bessmislennost.json')).json();
-    expect(list).toHaveLength(157);
+    expect(list).toHaveLength(bessStream.length);
     for (const p of list.filter((_: unknown, i: number) => i % 10 === 0)) {
       if (p.src) expect((await request.head(p.src)).status()).toBe(200);
       if (p.poster) expect((await request.head(p.poster)).status()).toBe(200);
@@ -373,7 +376,7 @@ test.describe('случайные посты «Бессмысленности»'
     await expect(stage.locator('> *')).toHaveCount(1);
     const link = page.locator(`${block} [data-stream-link]`);
     await expect(page.locator(`${block} [data-stream-prev]`).first()).toBeDisabled();
-    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText("1 / 157");
+    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText(`1 / ${bessStream.length}`);
     const first = await link.getAttribute('href');
     const box = (await stage.boundingBox())!;
     const y = box.y + box.height / 2;
@@ -397,7 +400,7 @@ test.describe('случайные посты «Бессмысленности»'
     await swipe(box.x + 320, box.x + 60);
     await expect(link).not.toHaveAttribute('href', first!);
     const second = await link.getAttribute('href');
-    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText('2 / 157');
+    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText(`2 / ${bessStream.length}`);
     await expect(stage.locator('> *')).toHaveCount(1);
     await swipe(box.x + 60, box.x + 320);
     await expect(link).toHaveAttribute('href', first!);
@@ -410,13 +413,13 @@ test.describe('случайные посты «Бессмысленности»'
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.locator(`${block} [data-stream-stage]`).scrollIntoViewIfNeeded();
-    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText('1 / 157');
+    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText(`1 / ${bessStream.length}`);
     await expect(page.locator(`${block} [data-stream-hint]`)).toBeHidden();
     await expect(page.locator(`${block} .stream__side--prev`)).toBeHidden();
     await page.locator(`${block} .stream__side--next`).click();
-    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText('2 / 157');
+    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText(`2 / ${bessStream.length}`);
     await page.locator(`${block} .stream__side--prev`).click();
-    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText('1 / 157');
+    await expect(page.locator(`${block} [data-stream-count]`)).toHaveText(`1 / ${bessStream.length}`);
   });
 
   test('телефон: подсказка про свайп видна и исчезает после листания, стрелок на кадре нет', async ({ browser }) => {

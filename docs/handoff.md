@@ -1,5 +1,5 @@
 # Handoff
-LastUpdated: 2026-11-07 18:55 MSK
+LastUpdated: 2026-12-30 22:55 MSK
 
 Передача проекта следующему агенту. **Сначала прочитай `docs/handoff_session_2026-11-07.md`**: там свежее состояние, на чём остановились (метрики Umami, PR 54) и что из разделов 3 и 6 ниже устарело. Потом этот файл целиком перед первой правкой. Дальше: `CLAUDE.md` → `AGENTS.md` → `docs/implementation_plan.md` → `docs/architecture.md` → `docs/decisions_log.md` (последние записи сверху).
 
@@ -39,7 +39,7 @@ LastUpdated: 2026-11-07 18:55 MSK
 | 03 | Without Streaming | Ws | Listen, Telegram, About |
 | 04 | @arsenynn | NN; **название красное** (`accent`) | Telegram, блок «Смотреть» (главы играют на сайте), ленты «Часть I» и «Часть II» вбок («Вступление» с текстом, главы с кадрами открываются в плеере), About |
 | 05 | workflow@arsenynn | WW/NN | Telegram, лента «Проекты» (11 работ вбок, открываются в плеере), About. **Portfolio убрана владельцем** |
-| 06 | Бессмысленность и скоротечность | ann в кепке, круг | Telegram (группа), случайные посты (157, играют на сайте), About |
+| 06 | Бессмысленность и скоротечность | ann в кепке, круг | Telegram (группа), случайные посты (214, играют на сайте, автосинхронизация из `content.json`), About |
 | 07 | Travel Log | — | Coming soon |
 | — | Work / Collaboration | — | Portfolio (хаб), IT / AI, Sales / Events, Video production — **«скоро», без ссылки** |
 
