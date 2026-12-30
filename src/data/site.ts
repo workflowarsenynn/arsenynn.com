@@ -32,7 +32,7 @@ export const site = {
 
   // Быстрая навигация по разделам главной: порядок и русские подписи согласованы владельцем (2026-12-31).
   nav: [
-    { id: 'arsenynn', ru: 'художествую', en: 'making art' },
+    { id: 'arsenynn', ru: 'Авторствую', en: 'making art' },
     { id: 'party-protocol', ru: 'VPN', en: 'VPN' },
     { id: 'without-streaming', ru: 'радио', en: 'radio' },
     { id: 'annflow', ru: 'автоматизирую', en: 'automating' },

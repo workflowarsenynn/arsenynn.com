@@ -43,7 +43,7 @@ for (const [width, height] of viewports) {
 }
 
 test.describe('быстрая навигация по проектам', () => {
-  const ru = ['художествую', 'VPN', 'радио', 'автоматизирую', 'философствую', 'снимаю на заказ', 'путешествую', 'сотрудничаю'];
+  const ru = ['Авторствую', 'VPN', 'радио', 'автоматизирую', 'философствую', 'снимаю на заказ', 'путешествую', 'сотрудничаю'];
   const en = ['making art', 'VPN', 'radio', 'automating', 'philosophizing', 'video production', 'traveling', 'collaborating'];
   const ids = ['arsenynn', 'party-protocol', 'without-streaming', 'annflow', 'bessmyslennost', 'workflow', 'travel-log', 'work'];
 
