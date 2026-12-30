@@ -1,11 +1,26 @@
 ---
+import { site } from '../data/site';
 import { localePath, toLocale, ui } from '../lib/i18n';
 // Имя автора не дублируется: wordmark @arsenynn стоит в hero сразу ниже.
 const locale = toLocale(Astro.currentLocale);
 const other = locale === 'ru' ? 'en' : 'ru';
 const t = ui[locale];
+const nav = site.nav.map((item) => ({ id: item.id, label: locale === 'en' ? item.en : item.ru }));
 ---
 <header class="site-header container">
+  <nav class="site-nav" aria-label={t.navLabel} data-site-nav>
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu" data-nav-toggle>
+      <span>{t.navToggle}</span>
+      <span class="site-nav__chevron" aria-hidden="true">▾</span>
+    </button>
+    <ul class="site-nav__menu" id="site-nav-menu">
+      {nav.map((item) => (
+        <li class="site-nav__item">
+          <a class="site-nav__link" href={`#${item.id}`} data-nav-link={item.id}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
   <a class="site-header__lang" href={localePath(other)} hreflang={other} lang={other}>
     <span aria-hidden="true">{t.switchLabel}</span><span class="visually-hidden">{t.switchName}</span>
   </a>
@@ -18,14 +33,97 @@ const t = ui[locale];
     z-index: 2; /* над портретом hero, который заходит под шапку */
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: var(--space-3);
     padding-top: max(var(--space-1), env(safe-area-inset-top));
     font-size: var(--text-meta);
   }
 
+  .site-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Desktop: восемь разделов одной строкой, язык и контакты справа. */
+  .site-nav__menu {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  .site-nav__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav__item + .site-nav__item::before {
+    content: '·';
+    color: var(--color-line-strong);
+    pointer-events: none;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: var(--tap);
+    padding-inline: 0.25rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--duration);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link:active {
+    color: var(--color-text);
+  }
+
+  .site-nav__link[aria-current='location'] {
+    color: var(--color-accent);
+  }
+
+  .site-nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.3em;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--duration);
+  }
+
+  .site-nav__toggle:hover,
+  .site-nav[data-open] .site-nav__toggle {
+    color: var(--color-text);
+  }
+
+  .site-nav__chevron {
+    display: inline-block;
+    font-size: 1em;
+    line-height: 1;
+    transition: transform var(--duration);
+  }
+
+  .site-nav[data-open] .site-nav__chevron {
+    transform: rotate(180deg);
+  }
+
   .site-header__lang {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     min-width: var(--tap);
@@ -41,6 +139,56 @@ const t = ui[locale];
   }
 
   .site-header :global(.action) {
+    flex: none;
     color: var(--color-muted);
+  }
+
+  /* Узкие экраны: одна широкая кнопка «проекты ▾» и меню поверх страницы. */
+  @media (max-width: 71.999rem) {
+    .site-nav__toggle {
+      display: inline-flex;
+    }
+
+    .site-nav__menu {
+      position: absolute;
+      top: 100%;
+      left: max(var(--gutter), env(safe-area-inset-left));
+      z-index: 1;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      width: min(22rem, calc(100% - 2 * var(--gutter)));
+      max-height: calc(100vh - var(--tap) - max(var(--space-1), env(safe-area-inset-top)) - var(--space-2));
+      max-height: calc(100svh - var(--tap) - max(var(--space-1), env(safe-area-inset-top)) - var(--space-2));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-block: var(--space-1);
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-line);
+      border-bottom: 1px solid var(--color-line);
+      white-space: normal;
+    }
+
+    .site-nav[data-open] .site-nav__menu {
+      display: flex;
+    }
+
+    .site-nav__item {
+      display: block;
+    }
+
+    .site-nav__item + .site-nav__item::before {
+      content: none;
+    }
+
+    .site-nav__item + .site-nav__item {
+      border-top: 1px solid var(--color-line);
+    }
+
+    .site-nav__link {
+      width: 100%;
+      justify-content: flex-start;
+      padding-inline: var(--space-1);
+    }
   }
 </style>

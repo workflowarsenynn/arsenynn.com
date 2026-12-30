@@ -30,6 +30,18 @@ export const site = {
     line: 'Финальная битва между самоценным и рациональным',
   },
 
+  // Быстрая навигация по разделам главной: порядок и русские подписи согласованы владельцем (2026-12-31).
+  nav: [
+    { id: 'arsenynn', ru: 'художествую', en: 'making art' },
+    { id: 'party-protocol', ru: 'VPN', en: 'VPN' },
+    { id: 'without-streaming', ru: 'радио', en: 'radio' },
+    { id: 'annflow', ru: 'автоматизирую', en: 'automating' },
+    { id: 'bessmyslennost', ru: 'философствую', en: 'philosophizing' },
+    { id: 'workflow', ru: 'снимаю на заказ', en: 'video production' },
+    { id: 'travel-log', ru: 'путешествую', en: 'traveling' },
+    { id: 'work', ru: 'сотрудничаю', en: 'collaborating' },
+  ],
+
   // Umami на своём сервере: без cookie и баннера. Пустые поля выключают счётчик. Настройка: docs/umami_setup.md.
   metrics: { src: 'https://stats.arsenynn.com/script.js', websiteId: '34e4f895-c331-409d-96e9-0ffb001fa009' },
 

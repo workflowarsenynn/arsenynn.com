@@ -42,6 +42,141 @@ for (const [width, height] of viewports) {
   });
 }
 
+test.describe('быстрая навигация по проектам', () => {
+  const ru = ['художествую', 'VPN', 'радио', 'автоматизирую', 'философствую', 'снимаю на заказ', 'путешествую', 'сотрудничаю'];
+  const en = ['making art', 'VPN', 'radio', 'automating', 'philosophizing', 'video production', 'traveling', 'collaborating'];
+  const ids = ['arsenynn', 'party-protocol', 'without-streaming', 'annflow', 'bessmyslennost', 'workflow', 'travel-log', 'work'];
+
+  test('desktop: восемь разделов одной строкой слева, язык и контакты справа, высота шапки прежняя', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    expect((await page.locator('.site-header').boundingBox())!.height).toBe(56);
+    const links = page.locator('.site-nav__link');
+    await expect(links).toHaveText(ru);
+    expect(await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(ids.map((id) => `#${id}`));
+    const boxes = await links.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1);
+    for (const b of boxes) {
+      expect(b.width).toBeGreaterThanOrEqual(44);
+      expect(b.height).toBeGreaterThanOrEqual(44);
+    }
+    const nav = (await page.locator('.site-nav').boundingBox())!;
+    const lang = (await page.locator('.site-header__lang').boundingBox())!;
+    const contact = (await page.locator('.site-header a[href="#contact"]').boundingBox())!;
+    expect(nav.x).toBeLessThan(lang.x);
+    expect(lang.x).toBeLessThan(contact.x);
+    expect(Math.abs(lang.y - boxes[0].top)).toBeLessThan(1);
+    expect(Math.abs(contact.y - boxes[0].top)).toBeLessThan(1);
+    await expect(page.locator('[data-nav-toggle]')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  });
+
+  test('desktop EN: подписи разделов и порядок', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/en/');
+    const links = page.locator('.site-nav__link');
+    await expect(links).toHaveText(en);
+    expect(await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(ids.map((id) => `#${id}`));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  });
+
+  test('узкие экраны: кнопка «проекты» / projects занимает свободное место слева, шапка в одну строку', async ({ page }) => {
+    for (const [width, path, label] of [[320, '/', 'проекты'], [390, '/', 'проекты'], [768, '/', 'проекты'], [1024, '/', 'проекты'], [390, '/en/', 'projects']] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const toggle = page.locator('[data-nav-toggle]');
+      await expect(toggle).toBeVisible();
+      await expect(toggle).toContainText(label);
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(page.locator('#site-nav-menu')).toBeHidden();
+      await expect(page.locator('.site-nav__link').first()).toBeHidden();
+      const r = await page.evaluate(() => {
+        const header = document.querySelector('.site-header')!.getBoundingClientRect();
+        const toggle = document.querySelector('[data-nav-toggle]')!.getBoundingClientRect();
+        const lang = document.querySelector('.site-header__lang')!.getBoundingClientRect();
+        const contact = document.querySelector('.site-header a[href="#contact"]')!.getBoundingClientRect();
+        return {
+          headerH: header.height,
+          sameRow: new Set([toggle, lang, contact].map((b) => Math.round(b.top))).size === 1,
+          toggleRight: toggle.right,
+          langLeft: lang.left,
+          contactLeft: contact.left,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      expect(r.headerH).toBe(56);
+      expect(r.sameRow).toBe(true);
+      expect(r.toggleRight).toBeLessThanOrEqual(r.langLeft);
+      expect(r.langLeft).toBeLessThan(r.contactLeft);
+      expect(r.overflow).toBe(0);
+    }
+  });
+
+  test('мобильное меню: поверх страницы, не сдвигает контент, Escape, клик вне и выбор раздела', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const toggle = page.locator('[data-nav-toggle]');
+    const menu = page.locator('#site-nav-menu');
+    const measure = () => page.evaluate(() => ({
+      headerH: document.querySelector('.site-header')!.getBoundingClientRect().height,
+      heroTop: document.querySelector('.hero')!.getBoundingClientRect().top,
+      firstTop: document.querySelector('article.project')!.getBoundingClientRect().top,
+      height: document.documentElement.scrollHeight,
+    }));
+    const before = await measure();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('.site-nav__link')).toHaveText(ru);
+    const open = await measure();
+    expect(open).toEqual(before);
+    expect(await menu.evaluate((el) => getComputedStyle(el).position)).toBe('absolute');
+    const menuBox = (await menu.boundingBox())!;
+    expect(menuBox.y).toBeGreaterThanOrEqual(before.headerH - 1);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.site-nav__menu')!).backgroundColor)).toBe('rgb(10, 10, 10)');
+
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeHidden();
+    await expect(toggle).toBeFocused();
+
+    await toggle.click();
+    await page.mouse.click(200, 700);
+    await expect(menu).toBeHidden();
+
+    await toggle.click();
+    await page.locator('.site-nav__link', { hasText: 'радио' }).click();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/#without-streaming$/);
+    await expect.poll(async () => (await page.locator('#without-streaming').boundingBox())!.y).toBeLessThanOrEqual(30);
+    await expect(page.locator('.site-nav__link', { hasText: 'радио' })).toHaveAttribute('aria-current', 'location');
+    expect(await page.locator('.site-nav__link[aria-current]').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(229, 50, 45)');
+  });
+
+  test('клавиатура: Enter открывает меню, Tab ведёт по разделам, Escape возвращает фокус', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/');
+    const toggle = page.locator('[data-nav-toggle]');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.site-nav__link').first()).toBeFocused();
+    await expect(page.locator('.site-nav__link').first()).toHaveText('making art');
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(page.locator('#site-nav-menu')).toBeHidden();
+  });
+
+  test('reduced motion: плавная прокрутка отключена', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto('/');
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
+    await context.close();
+  });
+});
+
 test('все семь проектов на месте, прямые ссылки видны без About', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('article.project')).toHaveCount(7);
