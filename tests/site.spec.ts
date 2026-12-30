@@ -43,8 +43,8 @@ for (const [width, height] of viewports) {
 }
 
 test.describe('быстрая навигация по проектам', () => {
-  const ru = ['Авторствую', 'VPN', 'радио', 'автоматизирую', 'философствую', 'снимаю на заказ', 'путешествую', 'сотрудничаю'];
-  const en = ['making art', 'VPN', 'radio', 'automating', 'philosophizing', 'video production', 'traveling', 'collaborating'];
+  const ru = ['Авторствую', 'VPN', 'Радио', 'Автоматизирую', 'Философствую', 'Снимаю на заказ', 'Путешествую', 'Сотрудничаю'];
+  const en = ['Making art', 'VPN', 'Radio', 'Automating', 'Philosophizing', 'Video production', 'Traveling', 'Collaborating'];
   const ids = ['arsenynn', 'party-protocol', 'without-streaming', 'annflow', 'bessmyslennost', 'workflow', 'travel-log', 'work'];
 
   test('desktop: восемь разделов одной строкой слева, язык и контакты справа, высота шапки прежняя', async ({ page }) => {
@@ -81,7 +81,7 @@ test.describe('быстрая навигация по проектам', () => {
   });
 
   test('узкие экраны: кнопка «проекты» / projects занимает свободное место слева, шапка в одну строку', async ({ page }) => {
-    for (const [width, path, label] of [[320, '/', 'проекты'], [390, '/', 'проекты'], [768, '/', 'проекты'], [1024, '/', 'проекты'], [390, '/en/', 'projects']] as const) {
+    for (const [width, path, label] of [[320, '/', 'Проекты'], [390, '/', 'Проекты'], [768, '/', 'Проекты'], [1024, '/', 'Проекты'], [390, '/en/', 'Projects']] as const) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       const toggle = page.locator('[data-nav-toggle]');
@@ -145,11 +145,11 @@ test.describe('быстрая навигация по проектам', () => {
     await expect(menu).toBeHidden();
 
     await toggle.click();
-    await page.locator('.site-nav__link', { hasText: 'радио' }).click();
+    await page.locator('.site-nav__link', { hasText: 'Радио' }).click();
     await expect(menu).toBeHidden();
     await expect(page).toHaveURL(/#without-streaming$/);
     await expect.poll(async () => (await page.locator('#without-streaming').boundingBox())!.y).toBeLessThanOrEqual(30);
-    await expect(page.locator('.site-nav__link', { hasText: 'радио' })).toHaveAttribute('aria-current', 'location');
+    await expect(page.locator('.site-nav__link', { hasText: 'Радио' })).toHaveAttribute('aria-current', 'location');
     expect(await page.locator('.site-nav__link[aria-current]').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(229, 50, 45)');
   });
 
@@ -162,7 +162,7 @@ test.describe('быстрая навигация по проектам', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Tab');
     await expect(page.locator('.site-nav__link').first()).toBeFocused();
-    await expect(page.locator('.site-nav__link').first()).toHaveText('making art');
+    await expect(page.locator('.site-nav__link').first()).toHaveText('Making art');
     await page.keyboard.press('Escape');
     await expect(toggle).toBeFocused();
     await expect(page.locator('#site-nav-menu')).toBeHidden();

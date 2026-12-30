@@ -32,14 +32,14 @@ export const site = {
 
   // Быстрая навигация по разделам главной: порядок и русские подписи согласованы владельцем (2026-12-31).
   nav: [
-    { id: 'arsenynn', ru: 'Авторствую', en: 'making art' },
+    { id: 'arsenynn', ru: 'Авторствую', en: 'Making art' },
     { id: 'party-protocol', ru: 'VPN', en: 'VPN' },
-    { id: 'without-streaming', ru: 'радио', en: 'radio' },
-    { id: 'annflow', ru: 'автоматизирую', en: 'automating' },
-    { id: 'bessmyslennost', ru: 'философствую', en: 'philosophizing' },
-    { id: 'workflow', ru: 'снимаю на заказ', en: 'video production' },
-    { id: 'travel-log', ru: 'путешествую', en: 'traveling' },
-    { id: 'work', ru: 'сотрудничаю', en: 'collaborating' },
+    { id: 'without-streaming', ru: 'Радио', en: 'Radio' },
+    { id: 'annflow', ru: 'Автоматизирую', en: 'Automating' },
+    { id: 'bessmyslennost', ru: 'Философствую', en: 'Philosophizing' },
+    { id: 'workflow', ru: 'Снимаю на заказ', en: 'Video production' },
+    { id: 'travel-log', ru: 'Путешествую', en: 'Traveling' },
+    { id: 'work', ru: 'Сотрудничаю', en: 'Collaborating' },
   ],
 
   // Umami на своём сервере: без cookie и баннера. Пустые поля выключают счётчик. Настройка: docs/umami_setup.md.
