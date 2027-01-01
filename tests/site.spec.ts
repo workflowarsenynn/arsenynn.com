@@ -1202,3 +1202,38 @@ test('социальное превью: локализованные описа
     expect(png.readUInt32BE(20)).toBe(630);
   }
 });
+
+
+test.describe('PARTS — граница авторского проекта', () => {
+  for (const width of [320, 390, 430, 1440]) {
+    test(`фон только в PARTS, адаптивность ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      const parts = page.locator('#arsenynn');
+      await expect(page.locator('.project--parts')).toHaveCount(1);
+      await expect(parts.locator('.project__short')).toHaveText('PARTS — проект полного авторского цикла: от направления мысли и случайной драматургии до изображения и музыки.');
+      const trace = await parts.evaluate((el) => {
+        const style = getComputedStyle(el, '::before');
+        return { width: style.width, height: parseFloat(style.height), articleHeight: el.clientHeight, pointerEvents: style.pointerEvents, zIndex: style.zIndex, clipPath: style.clipPath, opacity: Number(style.opacity), left: parseFloat(style.left), articleWidth: el.clientWidth };
+      });
+      expect(trace.width).toBe(width >= 768 ? '26px' : '16px'); // поле траектории, нить около 1 px
+      expect(trace.clipPath).toMatch(/^polygon\(/);
+      expect(trace.opacity).toBeLessThan(0.6);
+      expect(trace.left).toBeGreaterThanOrEqual(trace.articleWidth - 1);
+      expect(trace.left).toBeLessThanOrEqual(trace.articleWidth + 1); // вся линия вне текста
+      expect(Math.abs(trace.height - trace.articleHeight)).toBeLessThan(2);
+      expect(trace.pointerEvents).toBe('none');
+      expect(trace.zIndex).toBe('-1');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await parts.locator('[aria-controls="about-arsenynn"]').click();
+      await expect.poll(() => parts.evaluate((el) => el.clientHeight)).toBeGreaterThan(trace.articleHeight);
+      const after = await parts.evaluate((el) => ({ height: parseFloat(getComputedStyle(el, '::before').height), articleHeight: el.clientHeight }));
+      expect(after.articleHeight).toBeGreaterThan(trace.articleHeight);
+      expect(Math.abs(after.height - after.articleHeight)).toBeLessThan(2);
+    });
+  }
+  test('английская версия', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('#arsenynn .project__short')).toHaveText('PARTS — a fully self-produced project: from the direction of thought and chance dramaturgy to imagery and music.');
+  });
+});

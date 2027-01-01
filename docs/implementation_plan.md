@@ -1,5 +1,5 @@
 # Implementation Plan
-LastUpdated: 2026-12-31 01:46 MSK
+LastUpdated: 2027-01-02 00:19 MSK
 
 ## Todoist Sync
 - Sync: manual
@@ -35,6 +35,7 @@ LastUpdated: 2026-12-31 01:46 MSK
 - Travel Log: на проде вступление и материалы «Каталонии» — «Между автономией и суверенитетом» и «География представлений» (30.12.2026, два видео и фото); в карточке проекта на главной есть Telegram, About и лента серий. Публичное оглавление показывает только серии с вышедшими публикациями: будущие темы держатся в секрете до первой публикации.
 - «Бессмысленность и скоротечность»: на сайте 214 случайных постов (все записи `channel: "bessmislennost"` из `ann_bot_2.0/database/content.json`, без дублей); новые досинхронизирует LaunchAgent `com.arsenynn.bessmislennost-sync` через `scripts/telegram/sync-bessmislennost.mjs --auto`.
 - Быстрая навигация по восьми разделам главной: на desktop одна строка в существующей шапке слева от языка и контактов, ниже `72rem` — кнопка «проекты ▾» / «projects ▾» с меню поверх страницы; высота шапки прежняя (56 px), плавная прокрутка с `prefers-reduced-motion`, RU/EN, клавиатура и закрытие по Escape/вне меню/выбору.
+- PARTS: согласован новый короткий текст, согласована фоновая тёмно-красная нить справа от композиции `#arsenynn`, вне текста; RU/EN, изменения в отдельной ветке для ревью.
 - Передача проекта и рабочий цикл: `docs/handoff.md`.
 
 ## Rollback
@@ -108,6 +109,7 @@ LastUpdated: 2026-12-31 01:46 MSK
 - [x] Быстрая навигация по проектам в существующей шапке: desktop-строка, компактное меню «проекты ▾» на узких экранах, RU/EN, плавная прокрутка и активный раздел
 
 ## In Progress
+- PARTS: владелец согласовал вторую итерацию с финальными поправками (правее, лёгкая диагональ, меньшая яркость) и разрешил деплой. QA/публикация через GitHub CI (локальный Chromium ограничен sandbox).
 - Social Preview: согласованный RU-текст и EN-перевод, оригинальные SVG и портрет (525 → 345 px), генерация PNG при сборке. Ожидается проверка CI, деплоя и Telegram.
 
 ## Next
@@ -139,6 +141,7 @@ LastUpdated: 2026-12-31 01:46 MSK
 - Плеер глав зависит от YouTube, в РФ он работает с перебоями. Запасной путь: ссылка на Telegram под кадром.
 
 ## Todoist Intake
+- 2027-01-02: local gate `todoist_token_missing`; read-only MCP fallback — у `task:6hvH5GRVH9X75cCX` нет активных подзадач; изменения в Todoist не внесены.
 <!-- External Todoist active subtasks/descriptions that require review before becoming implementation work. -->
 - 2026-12-30: локальный gate вернул `todoist_token_missing`; read-only fallback не подтвердил новые требования — intake частичный (warning), Todoist не изменялся.
 <!-- Empty unless Todoist intake found new unresolved inputs or intake could not be completed. -->

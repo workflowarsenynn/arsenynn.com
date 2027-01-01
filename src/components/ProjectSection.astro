@@ -21,7 +21,7 @@ const headingId = `project-${project.id}`;
 // Разрешить перенос перед внутренним «@» (workflow@arsenynn), а не посреди слова.
 const titleParts = project.title.split(/(?=@)/);
 ---
-<article class="project" id={project.slug} aria-labelledby={headingId}>
+<article class:list={['project', { 'project--parts': project.id === 'arsenynn' }]} id={project.slug} aria-labelledby={headingId}>
   <div class="project__meta">
     <p class="project__number" title={when ? `${t.updated} ${when}` : undefined}>
       <span class:list={['signal', `signal--${project.signal}`]} aria-hidden="true"></span>
@@ -95,6 +95,78 @@ const titleParts = project.title.split(/(?=@)/);
     padding-block: var(--space-5);
     border-top: 1px solid var(--color-line);
     scroll-margin-top: var(--space-3);
+  }
+
+  /* PARTS — не разделитель сетки, а едва заметный след на глубинном слое.
+     Траектория вынесена в правое свободное поле, вне текста и медиа;
+     лёгкое нисходящее смещение справа налево сохраняет органический характер. */
+  .project--parts {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .project--parts::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: 16px;
+    /* Переменная плотность тёмного пигмента, без свечения и теней. */
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-parts-trace) 52%, transparent) 4%,
+      var(--color-parts-trace) 13%,
+      color-mix(in srgb, var(--color-parts-trace) 65%, transparent) 29%,
+      var(--color-parts-trace) 44%,
+      color-mix(in srgb, var(--color-parts-trace) 48%, transparent) 59%,
+      var(--color-parts-trace) 79%,
+      color-mix(in srgb, var(--color-parts-trace) 60%, transparent) 94%,
+      transparent 100%);
+    opacity: 0.53;
+    /* Узкая асимметричная нить: отклонение всего на несколько пикселей,
+       неодинаковая толщина, плавные длинные изгибы. */
+    clip-path: polygon(
+      calc(83.00% - 0.32px) 0%, calc(82.92% - 0.31px) 2%, calc(79.91% - 0.49px) 4%,
+      calc(77.29% - 0.58px) 6%, calc(75.64% - 0.69px) 8%, calc(75.16% - 0.58px) 10%,
+      calc(76.89% - 0.39px) 12%, calc(78.25% - 0.38px) 14%, calc(78.47% - 0.46px) 16%,
+      calc(76.87% - 0.39px) 18%, calc(71.09% - 0.28px) 20%, calc(64.94% - 0.36px) 22%,
+      calc(62.24% - 0.56px) 24%, calc(62.00% - 0.61px) 25%, calc(62.08% - 0.59px) 26%,
+      calc(62.94% - 0.51px) 28%, calc(64.03% - 0.55px) 30%, calc(63.40% - 0.67px) 32%,
+      calc(63.20% - 0.62px) 34%, calc(63.46% - 0.51px) 35%, calc(63.10% - 0.41px) 36%,
+      calc(59.53% - 0.35px) 38%, calc(55.16% - 0.44px) 40%, calc(50.94% - 0.42px) 42%,
+      calc(48.00% - 0.30px) 44%, calc(48.18% - 0.33px) 46%, calc(49.13% - 0.53px) 48%,
+      calc(50.45% - 0.62px) 50%, calc(53.01% - 0.53px) 52%, calc(53.88% - 0.53px) 54%,
+      calc(51.73% - 0.65px) 56%, calc(47.64% - 0.64px) 58%, calc(41.80% - 0.45px) 60%,
+      calc(37.56% - 0.34px) 62%, calc(37.29% - 0.42px) 64%, calc(37.87% - 0.44px) 66%,
+      calc(38.80% - 0.33px) 68%, calc(39.80% - 0.31px) 70%, calc(39.17% - 0.49px) 72%,
+      calc(38.91% - 0.58px) 73%, calc(38.79% - 0.63px) 74%, calc(37.30% - 0.56px) 76%,
+      calc(33.61% - 0.51px) 78%, calc(30.49% - 0.62px) 80%, calc(28.08% - 0.66px) 82%,
+      calc(27.07% - 0.59px) 83%, calc(26.49% - 0.49px) 84%, calc(26.97% - 0.33px) 86%,
+      calc(27.97% - 0.38px) 88%, calc(28.67% - 0.45px) 90%, calc(29.31% - 0.42px) 91%,
+      calc(29.42% - 0.36px) 92%, calc(25.54% - 0.30px) 94%, calc(18.76% - 0.45px) 96%,
+      calc(13.66% - 0.34px) 98%, calc(11.22% - 0.33px) 100%, calc(11.22% + 0.33px) 100%,
+      calc(13.66% + 0.34px) 98%, calc(18.76% + 0.45px) 96%, calc(25.54% + 0.30px) 94%,
+      calc(29.42% + 0.36px) 92%, calc(29.31% + 0.42px) 91%, calc(28.67% + 0.45px) 90%,
+      calc(27.97% + 0.38px) 88%, calc(26.97% + 0.33px) 86%, calc(26.49% + 0.49px) 84%,
+      calc(27.07% + 0.59px) 83%, calc(28.08% + 0.66px) 82%, calc(30.49% + 0.62px) 80%,
+      calc(33.61% + 0.51px) 78%, calc(37.30% + 0.56px) 76%, calc(38.79% + 0.63px) 74%,
+      calc(38.91% + 0.58px) 73%, calc(39.17% + 0.49px) 72%, calc(39.80% + 0.31px) 70%,
+      calc(38.80% + 0.33px) 68%, calc(37.87% + 0.44px) 66%, calc(37.29% + 0.42px) 64%,
+      calc(37.56% + 0.34px) 62%, calc(41.80% + 0.45px) 60%, calc(47.64% + 0.64px) 58%,
+      calc(51.73% + 0.65px) 56%, calc(53.88% + 0.53px) 54%, calc(53.01% + 0.53px) 52%,
+      calc(50.45% + 0.62px) 50%, calc(49.13% + 0.53px) 48%, calc(48.18% + 0.33px) 46%,
+      calc(48.00% + 0.30px) 44%, calc(50.94% + 0.42px) 42%, calc(55.16% + 0.44px) 40%,
+      calc(59.53% + 0.35px) 38%, calc(63.10% + 0.41px) 36%, calc(63.46% + 0.51px) 35%,
+      calc(63.20% + 0.62px) 34%, calc(63.40% + 0.67px) 32%, calc(64.03% + 0.55px) 30%,
+      calc(62.94% + 0.51px) 28%, calc(62.08% + 0.59px) 26%, calc(62.00% + 0.61px) 25%,
+      calc(62.24% + 0.56px) 24%, calc(64.94% + 0.36px) 22%, calc(71.09% + 0.28px) 20%,
+      calc(76.87% + 0.39px) 18%, calc(78.47% + 0.46px) 16%, calc(78.25% + 0.38px) 14%,
+      calc(76.89% + 0.39px) 12%, calc(75.16% + 0.58px) 10%, calc(75.64% + 0.69px) 8%,
+      calc(77.29% + 0.58px) 6%, calc(79.91% + 0.49px) 4%, calc(82.92% + 0.31px) 2%,
+      calc(83.00% + 0.32px) 0%
+    );
   }
 
   .project__meta {
@@ -247,6 +319,10 @@ const titleParts = project.title.split(/(?=@)/);
       max-width: var(--index-width);
       margin-inline: auto;
       padding-block: var(--space-6);
+    }
+
+    .project--parts::before {
+      width: 26px;
     }
 
     .project__meta {
