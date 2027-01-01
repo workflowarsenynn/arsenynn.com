@@ -21,7 +21,7 @@ const headingId = `project-${project.id}`;
 // Разрешить перенос перед внутренним «@» (workflow@arsenynn), а не посреди слова.
 const titleParts = project.title.split(/(?=@)/);
 ---
-<article class="project" id={project.slug} aria-labelledby={headingId}>
+<article class:list={['project', { 'project--parts': project.id === 'arsenynn' }]} id={project.slug} aria-labelledby={headingId}>
   <div class="project__meta">
     <p class="project__number" title={when ? `${t.updated} ${when}` : undefined}>
       <span class:list={['signal', `signal--${project.signal}`]} aria-hidden="true"></span>
@@ -95,6 +95,25 @@ const titleParts = project.title.split(/(?=@)/);
     padding-block: var(--space-5);
     border-top: 1px solid var(--color-line);
     scroll-margin-top: var(--space-3);
+  }
+
+  /* PARTS: сквозная кроваво-красная линия по границе авторского раздела.
+     Фоновый слой не участвует в сетке и растёт вместе с раскрытым контентом. */
+  .project--parts {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .project--parts::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset-block: 0;
+    inset-inline-start: -0.75rem;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--color-parts-trace) 1.5rem, var(--color-parts-trace) calc(100% - 1.5rem), transparent);
+    opacity: 0.8;
   }
 
   .project__meta {
@@ -247,6 +266,10 @@ const titleParts = project.title.split(/(?=@)/);
       max-width: var(--index-width);
       margin-inline: auto;
       padding-block: var(--space-6);
+    }
+
+    .project--parts::before {
+      inset-inline-start: calc(8rem + var(--space-3) / 2);
     }
 
     .project__meta {
