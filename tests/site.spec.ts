@@ -1216,11 +1216,11 @@ test.describe('PARTS — граница авторского проекта', ()
         const style = getComputedStyle(el, '::before');
         return { width: style.width, height: parseFloat(style.height), articleHeight: el.clientHeight, pointerEvents: style.pointerEvents, zIndex: style.zIndex, clipPath: style.clipPath, opacity: Number(style.opacity), left: parseFloat(style.left), articleWidth: el.clientWidth };
       });
-      expect(trace.width).toBe('44px'); // поле траектории; фактическая ширина нити около 1 px
+      expect(trace.width).toBe(width >= 768 ? '26px' : '16px'); // поле траектории, нить около 1 px
       expect(trace.clipPath).toMatch(/^polygon\(/);
-      expect(trace.opacity).toBeLessThan(0.75);
-      expect(trace.left).toBeGreaterThan(trace.articleWidth * 0.6);
-      expect(trace.left).toBeLessThan(trace.articleWidth * 0.85);
+      expect(trace.opacity).toBeLessThan(0.6);
+      expect(trace.left).toBeGreaterThanOrEqual(trace.articleWidth - 1);
+      expect(trace.left).toBeLessThanOrEqual(trace.articleWidth + 1); // вся линия вне текста
       expect(Math.abs(trace.height - trace.articleHeight)).toBeLessThan(2);
       expect(trace.pointerEvents).toBe('none');
       expect(trace.zIndex).toBe('-1');
