@@ -6,6 +6,7 @@ import PostStream from './PostStream.astro';
 import RadioFrame from './RadioFrame.astro';
 import { toLocale, ui } from '../lib/i18n';
 import { streamPosts } from '../lib/stream';
+import { getLatestPosts, postStripItem, postsPath } from '../lib/annflow';
 
 type Props = { project: Project };
 const { project } = Astro.props;
@@ -20,6 +21,7 @@ const parts = project.parts?.map((part, i) => ({ part, number: i + 1 })).reverse
 const staged = new Set(film && project.stream ? streamPosts(project.stream).map((p) => p.post) : []);
 const postOf = (url: string) => Number(url.split('/').pop());
 const chapterOf = (url: string) => (staged.has(postOf(url)) ? postOf(url) : undefined);
+const latestPosts = project.latest ? await getLatestPosts(locale) : [];
 ---
 <div class="project-actions action-list">
   {project.trial?.enabled && (
@@ -50,6 +52,16 @@ const chapterOf = (url: string) => (staged.has(postOf(url)) ? postOf(url) : unde
       introUrl={part.intro}
     />
   ))}
+  {latestPosts.length > 0 && (
+    <ProjectStrip
+      id={`latest-${project.id}`}
+      label={t.annflow.latestPosts}
+      owner={project.title}
+      part={project.title}
+      items={latestPosts.map((post) => postStripItem(post, locale))}
+      all={postsPath}
+    />
+  )}
   {project.contents?.length && (
     <ProjectStrip
       id={`contents-${project.id}`}

@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import channel from '../content/annflow/channel.json';
-import { localePath, type Locale } from './i18n';
+import { localePath, ui, type Locale } from './i18n';
 
 /** Заметка на нужном языке: заголовок, подписи и текст подставлены, медиа общие. */
 export type Note = CollectionEntry<'annflow'> & { text: CollectionEntry<'annflow'> | CollectionEntry<'annflowEn'> };
@@ -25,10 +25,18 @@ const dateFormats = {
   ru: new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }),
   en: new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' }),
 };
+const shortDateFormats = {
+  ru: new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }),
+  en: new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }),
+};
 export const formatDate = (date: Date, locale: Locale) => dateFormats[locale].format(date).replace(' г.', '');
+export const formatShortDate = (date: Date, locale: Locale) =>
+  shortDateFormats[locale].format(date).replace(' г.', '').replace('.', '');
 
 export const telegramUrl = (post: number) => `https://t.me/${channel.channel}/${post}`;
 export const channelUrl = `https://t.me/${channel.channel}`;
+export const postsPath = channel.posts;
+export const latestPostsCount = channel.latest;
 
 /** Серии в порядке channel.json, заметки в порядке чтения. */
 export async function getSeries(locale: Locale = 'ru'): Promise<Series[]> {
@@ -56,6 +64,46 @@ export async function getSeries(locale: Locale = 'ru'): Promise<Series[]> {
       cover: sorted.flatMap((n) => n.data.media ?? []).find((m) => m.type === 'image')?.src,
     };
   });
+}
+
+export type Post = {
+  note: Note;
+  series: Series;
+  /** Страница заметки от корня сайта, без языкового префикса. */
+  path: string;
+  /** Кадр 16:9: медиа заметки или обложка серии. */
+  thumb?: string;
+};
+
+/** Заметки канала по дате, свежие сверху. Первые посты серий живут на страницах серий. */
+export async function getPosts(locale: Locale = 'ru'): Promise<Post[]> {
+  const series = await getSeries(locale);
+  return series
+    .flatMap((s) =>
+      s.notes.map((note) => ({
+        note,
+        series: s,
+        path: `/annflow/notes/${note.id}/`,
+        thumb: (note.data.media ?? []).find((m) => m.src)?.src?.src ?? s.cover?.src,
+      })),
+    )
+    .sort((a, b) => b.note.data.publishedAt.getTime() - a.note.data.publishedAt.getTime());
+}
+
+export async function getLatestPosts(locale: Locale = 'ru', limit = latestPostsCount): Promise<Post[]> {
+  return (await getPosts(locale)).slice(0, limit);
+}
+
+/** Карточка заметки для ленты ProjectStrip. */
+export function postStripItem(post: Post, locale: Locale) {
+  return {
+    title: post.note.data.title,
+    note: post.series.title,
+    thumb: post.thumb,
+    path: post.path,
+    num: formatShortDate(post.note.data.publishedAt, locale),
+    duration: `${minutesOf(post.note)} ${ui[locale].annflow.min}`,
+  };
 }
 
 /** Страницы серий для обоих языков. */

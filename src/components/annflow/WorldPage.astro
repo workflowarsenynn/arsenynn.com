@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import WorldBar from '../WorldBar.astro';
 import SiteFooter from '../SiteFooter.astro';
+import ProjectStrip from '../ProjectStrip.astro';
 import { asset } from '../../data/asset';
-import { channelUrl, getSeries, plural, seriesPath } from '../../lib/annflow';
+import { channelUrl, getLatestPosts, getSeries, plural, postStripItem, postsPath, seriesPath } from '../../lib/annflow';
 import { getProjects } from '../../data/projects';
 import { toLocale, ui } from '../../lib/i18n';
 
@@ -12,6 +13,7 @@ const locale = toLocale(Astro.currentLocale);
 const t = ui[locale];
 const a = t.annflow;
 const series = await getSeries(locale);
+const latest = (await getLatestPosts(locale)).map((post) => postStripItem(post, locale));
 const annflow = (await getProjects(locale)).find((p) => p.id === 'annflow')!;
 const notes = series.reduce((sum, s) => sum + s.notes.length, 0);
 const hours = Math.round(series.reduce((sum, s) => sum + s.minutes, 0) / 60);
@@ -27,7 +29,22 @@ const hours = Math.round(series.reduce((sum, s) => sum + s.minutes, 0) / 60);
       <p class="world__count">{series.length} {a.series} · {notes} {plural(notes, a.noteOne, a.noteFew, a.noteMany)} · {a.about} {hours} {plural(hours, a.hourOne, a.hourFew, a.hourMany)} {a.reading}</p>
     </header>
 
-    <ol class="series-list">
+    {latest.length > 0 && (
+      <ProjectStrip
+        id="latest-posts"
+        level={2}
+        label={a.latestPosts}
+        owner="annFlow"
+        part="annFlow"
+        items={latest}
+        all={postsPath}
+      />
+    )}
+
+    <h2 class="world__label" id="projects-label">
+      {t.projectsLabel} <span class="world__label-count">{series.length}</span>
+    </h2>
+    <ol class="series-list" aria-labelledby="projects-label">
       {series.map((s) => (
         <li>
           <a class="series-row" href={asset(seriesPath(locale, s.slug))}>
@@ -84,6 +101,21 @@ const hours = Math.round(series.reduce((sum, s) => sum + s.minutes, 0) / 60);
 
   .world__count {
     margin: var(--space-3) 0 0;
+    color: var(--color-muted);
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .world__label {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: var(--tap);
+    margin: 0;
+    font: inherit;
+  }
+
+  .world__label-count {
     color: var(--color-muted);
     font-size: var(--text-meta);
     font-variant-numeric: tabular-nums;

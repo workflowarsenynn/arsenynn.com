@@ -62,6 +62,8 @@ const projects = defineCollection({
       contentsAll: z.string().startsWith('/').optional(),
       /** Заголовок ленты contents на главной: по умолчанию «Проекты». */
       contentsLabel: z.string().min(1).optional(),
+      /** Лента последних заметок мира (annFlow) над оглавлением на главной. */
+      latest: z.boolean().optional(),
       /** Оглавление канала: проекты со ссылками на первые посты (пока только annFlow). */
       contents: z
         .array(

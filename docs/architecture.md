@@ -1,5 +1,5 @@
 # Architecture
-LastUpdated: 2026-12-31 01:46 MSK
+LastUpdated: 2027-01-02 20:47 MSK
 
 Статус: MVP реализован по этой архитектуре. Требования и их причины находятся в `docs/brief.md`, здесь только технические решения.
 
@@ -101,6 +101,7 @@ type Project = {
 - Панель — `.disclosure` в `global.css`, тот же скрипт `about.ts` (data-about-toggle): без JS открыта, с JS свёрнута. Закрытая панель держит `content-visibility: hidden`, иначе lazy-кадры внутри грузятся сразу.
 - Оглавление на /en/: `noteEn` и необязательное `titleEn`, имена собственные остаются как есть.
 - Мир annFlow: коллекция `annflow` (`src/content/annflow/notes/*.md`), серии в `channel.json`, страницы `src/pages/annflow/`, данные и подсчёты в `src/lib/annflow.ts`, текст заметки в классе `.prose` в `global.css`. На страницах чтения нет клиентского JS, оглавление заметки в `<details>`. Страница серии показывает оглавление и под ним все посты, тело поста общее: `NoteBody.astro`. Ленты на главной: `ProjectStrip.astro` у всех `parts` и `contents`, поле `contentsAll` в `projects.yaml` добавляет ссылку «Все». Кадры в `public/thumbs/` 800×450. `Base.astro` принимает `title`, `description`, `ogTitle`, `ogType`. hreflang есть только у главной.
+- Последние посты annFlow: `getPosts()` и `getLatestPosts()` в `src/lib/annflow.ts` собирают заметки всех серий по `publishedAt` (свежие сверху; первые посты серий живут на страницах серий и в ленту не входят), кадр — медиа заметки или обложка серии. Число карточек и путь архива — в `channel.json` (`latest: 6`, `posts: /annflow/posts/`), показ ленты на главной включает `latest: true` в `projects.yaml`. Лента `ProjectStrip` стоит над «Проектами» на главной и в `/annflow/`; «Все →» ведёт на архив `/annflow/posts/` (`PostsPage.astro`, RU/EN), где все заметки идут списком по дате.
 - Главы @arsenynn: тот же блок в режиме `film` (по порядку, 16:9), список `src/content/stream/arsenynn.json`, файлы на `workflowarsenynn.github.io/arsenynn-media/`. Карточка с `data-chapter` включает главу в блоке, плеер YouTube остался у workflow и подкаста.
 - Английский мир annFlow: маршруты в `src/pages/en/annflow/`, страницы общие в `src/components/annflow/`, тексты в коллекции `annflowEn` (`src/content/annflow/en/`).
 - Метрики: `Metrics.astro` и `src/scripts/metrics.ts`, адрес счётчика Umami в `site.metrics`. Блоки шлют событие `site-metric`.

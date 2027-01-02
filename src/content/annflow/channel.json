@@ -1,5 +1,7 @@
 {
   "channel": "annsflow",
+  "latest": 6,
+  "posts": "/annflow/posts/",
   "dropped": {
     "reason": "Служебные сообщения, посты-навигация и посты о канале: владелец убрал их с сайта",
     "ids": [

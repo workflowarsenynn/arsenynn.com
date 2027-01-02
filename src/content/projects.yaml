@@ -463,6 +463,7 @@
       type: telegram
       primary: true
   email: annflow@arsenynn.com
+  latest: true
   contentsAll: /annflow/
   contents:
     - title: "LiveContext"

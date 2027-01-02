@@ -317,17 +317,35 @@ test('кадры лент ленивые: дальние карточки не �
   for (const img of await page.locator('.strip__frame img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
 });
 
-test('annFlow: проекты раскрыты лентой, следующая карточка выглядывает, «Все» ведёт в мир', async ({ page }) => {
+test('annFlow: последние посты и проекты лентами, свежие посты первыми, «Все» ведёт в архив', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const section = page.locator('#annflow');
   await expect(section.getByRole('link', { name: 'Читать', exact: true })).toHaveCount(0);
-    const cards = section.locator('.strip__card');
-  await expect(cards).toHaveCount(7);
-  for (const link of await cards.all()) await expect(link).toHaveAttribute('href', /^\/annflow\/projects\/[a-z-]+\/$/);
-  await expect(cards.first()).toContainText('LiveContext');
-  await expect(section.locator('.strip__count')).toHaveText('7');
-  const track = section.locator('.strip__track');
+
+  const latest = section.locator('#latest-annflow');
+  await expect(latest.locator('.strip__count')).toHaveText('6');
+  const postCards = latest.locator('.strip__card');
+  await expect(postCards).toHaveCount(6);
+  for (const link of await postCards.all()) await expect(link).toHaveAttribute('href', /^\/annflow\/notes\/\d+\/$/);
+  await expect(postCards.first()).toContainText('LiveContext в реальном разговоре');
+  await expect(postCards.first()).toHaveAttribute('href', '/annflow/notes/189/');
+  await expect(postCards.nth(1)).toContainText('Как LiveContext разделяет мой голос');
+  await expect(postCards.last()).toContainText('Где заканчивается MCP');
+  await expect(postCards.last()).toHaveAttribute('href', '/annflow/notes/178/');
+  await expect(latest.locator('.strip__frame img')).toHaveCount(6);
+  await expect(latest.getByRole('link', { name: /Все/ })).toHaveAttribute('href', '/annflow/posts/');
+
+  const projects = section.locator('#contents-annflow');
+  const projectCards = projects.locator('.strip__card');
+  await expect(projectCards).toHaveCount(7);
+  for (const link of await projectCards.all()) await expect(link).toHaveAttribute('href', /^\/annflow\/projects\/[a-z-]+\/$/);
+  await expect(projectCards.first()).toContainText('LiveContext');
+  await expect(projects.locator('.strip__count')).toHaveText('7');
+  const latestBox = (await latest.boundingBox())!;
+  expect((await projects.boundingBox())!.y).toBeGreaterThan(latestBox.y);
+
+  const track = projects.locator('.strip__track');
   await track.scrollIntoViewIfNeeded();
   const m = await track.evaluate((el) => ({
     scrollable: el.scrollWidth > el.clientWidth,
@@ -338,9 +356,21 @@ test('annFlow: проекты раскрыты лентой, следующая 
   expect(m.second).toBeLessThan(390);
   expect(m.page).toBeLessThanOrEqual(0);
   await track.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
-  await expect(cards.last()).toBeInViewport();
-  await section.locator('.strip__side').click();
+  await expect(projectCards.last()).toBeInViewport();
+  await projects.locator('.strip__side').click();
   await expect(page).toHaveURL(/\/annflow\/$/);
+});
+
+test('архив annFlow: все заметки по дате, ведут на страницы заметок', async ({ page }) => {
+  await page.goto('/annflow/posts/');
+  const rows = page.locator('.post-row');
+  await expect(rows).toHaveCount(57);
+  await expect(rows.first()).toContainText('LiveContext в реальном разговоре');
+  await expect(rows.first()).toHaveAttribute('href', '/annflow/notes/189/');
+  await expect(rows.nth(1)).toContainText('Как LiveContext разделяет мой голос');
+  await expect(rows.last()).toHaveAttribute('href', /^\/annflow\/notes\/\d+\/$/);
+  await rows.first().click();
+  await expect(page).toHaveURL(/\/annflow\/notes\/189\/$/);
 });
 
 test('workflow: без Portfolio, 11 работ лентой, кадры и видео', async ({ page }) => {
@@ -406,7 +436,8 @@ test('английская версия: /en/, переключатель язы
 
 test('английская версия: служебные названия оглавления annFlow переведены', async ({ page }) => {
   await page.goto('/en/');
-  const titles = page.locator('#annflow .chapter__title');
+  const titles = page.locator('#contents-annflow .chapter__title');
+  await expect(page.locator('#latest-annflow .chapter__title').first()).toContainText('LiveContext in a real conversation');
   await expect(titles.filter({ hasText: 'MCP server' })).toHaveCount(1);
   await expect(titles.filter({ hasText: 'Auto-apply' })).toHaveCount(1);
 });
@@ -991,7 +1022,7 @@ test.describe('плеер глав', () => {
 test.describe('английская версия annFlow', () => {
   test('с /en/ в английский мир, серия, заметка, обратно на русский', async ({ page }) => {
     await page.goto('/en/');
-    await page.locator('#annflow .strip__card', { hasText: 'LiveContext' }).click();
+    await page.locator('#contents-annflow .strip__card', { hasText: 'LiveContext' }).click();
     await expect(page).toHaveURL(/\/en\/annflow\/projects\/live-context\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('.toc li')).toHaveCount(10);
@@ -1010,7 +1041,7 @@ test.describe('английская версия annFlow', () => {
     const list = await (await request.get('/en/annflow/')).text();
     const slugs = [...list.matchAll(/\/en\/annflow\/projects\/([a-z-]+)\//g)].map((m) => m[1]);
     expect([...new Set(slugs)].sort()).toEqual(annflowChannel.series.map((series) => series.slug).sort());
-    const pages = ['/en/annflow/', ...new Set(slugs.map((s) => `/en/annflow/projects/${s}/`))];
+    const pages = ['/en/annflow/', '/en/annflow/posts/', ...new Set(slugs.map((s) => `/en/annflow/projects/${s}/`))];
     for (const path of pages) {
       await page.goto(path);
       const text = await page.locator('body').evaluate((b) => {
@@ -1026,10 +1057,33 @@ test.describe('английская версия annFlow', () => {
 test.describe('мир annFlow', () => {
   test('с главной проект открывается на сайте', async ({ page }) => {
     await page.goto('/');
-    const card = page.locator('#annflow .strip__card', { hasText: 'LiveContext' });
+    const card = page.locator('#contents-annflow .strip__card', { hasText: 'LiveContext' });
     await expect(card).not.toHaveAttribute('target');
     await card.click();
     await expect(page).toHaveURL(/\/annflow\/projects\/live-context\/$/);
+  });
+
+  test('с главной последний пост открывается на сайте, из мира доступен архив', async ({ page }) => {
+    await page.goto('/');
+    const post = page.locator('#latest-annflow .strip__card').first();
+    await expect(post).not.toHaveAttribute('target');
+    await post.click();
+    await expect(page).toHaveURL(/\/annflow\/notes\/189\/$/);
+
+    await page.goto('/annflow/');
+    const strip = page.locator('#latest-posts');
+    await expect(strip.locator('.strip__card')).toHaveCount(6);
+    await expect(strip.locator('.strip__card').first()).toHaveAttribute('href', '/annflow/notes/189/');
+    await expect(strip.getByRole('link', { name: /Все/ })).toHaveAttribute('href', '/annflow/posts/');
+    const stripBox = (await strip.boundingBox())!;
+    expect((await page.locator('.series-list').boundingBox())!.y).toBeGreaterThan(stripBox.y);
+    await strip.getByRole('link', { name: /Все/ }).click();
+    await expect(page).toHaveURL(/\/annflow\/posts\/$/);
+    await expect(page.locator('.post-row').first()).toContainText('LiveContext в реальном разговоре');
+
+    await page.goto('/en/annflow/posts/');
+    await expect(page.locator('.post-row').first()).toContainText('LiveContext in a real conversation');
+    await expect(page.locator('.post-row').first()).toHaveAttribute('href', '/en/annflow/notes/189/');
   });
 
   test('серия: посты идут сразу под оглавлением, оглавление ведёт к ним', async ({ page }) => {

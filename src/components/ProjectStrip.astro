@@ -33,15 +33,18 @@ type Props = {
   introId?: string;
   introText?: string[];
   introUrl?: string;
+  /** Уровень заголовка ленты: на главной h3 под названием проекта, в мире — h2 под h1. */
+  level?: 2 | 3;
 };
-const { id, label, owner, items, all, part, introId, introText, introUrl } = Astro.props;
+const { id, label, owner, items, all, part, introId, introText, introUrl, level = 3 } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = ui[locale];
 const headingId = `${id}-label`;
+const Heading = level === 2 ? 'h2' : 'h3';
 ---
 <section class="strip" id={id} aria-labelledby={headingId}>
   <div class="strip__head">
-    <h3 class="strip__label" id={headingId}>{label} <span class="strip__count">{items.length}</span></h3>
+    <Heading class="strip__label" id={headingId}>{label} <span class="strip__count">{items.length}</span></Heading>
     {all && (
       <a class="strip__side" href={asset(localePath(locale, all))}>{t.allLabel}<span aria-hidden="true">→</span><span class="visually-hidden">: {owner}</span></a>
     )}

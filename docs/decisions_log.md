@@ -1,9 +1,36 @@
 # Decisions Log
-LastUpdated: 2027-01-02 00:19 MSK
+LastUpdated: 2027-01-02 20:47 MSK
 
 Этот файл хранит историю проекта: важные решения, изменения подхода, причины архитектурных поворотов, rejected options, runtime findings и выводы, которые помогают понять, как проект развивался.
 
 Записи идут в обратном хронологическом порядке: новые сверху.
+
+---
+
+## 2027-01-02 — annFlow: лента последних постов и архив заметок
+
+**Type:** decision
+**Project:** arsenynn.com
+**Status:** accepted by owner
+**Related files:** `src/lib/annflow.ts`, `src/content/annflow/channel.json`, `src/content/projects.yaml`, `src/content.config.ts`, `src/components/ProjectActions.astro`, `src/components/annflow/WorldPage.astro`, `src/components/annflow/PostsPage.astro`, `src/pages/annflow/posts.astro`, `src/pages/en/annflow/posts.astro`, `src/lib/i18n.ts`, `tests/site.spec.ts`
+
+### Context
+В блоке annFlow на главной были только ссылка на Telegram и лента «Проекты». Владелец попросил, чтобы человек сразу видел и последние посты канала, и мог выбрать проект, — так же аккуратно и понятно, как устроены проекты.
+
+### Decision
+- Владелец выбрал: показывать ленту и на главной, и в `/annflow/`; считать постами заметки канала и вести «Все →» на отдельную страницу архива.
+- `getPosts()` в `src/lib/annflow.ts` собирает заметки всех серий по `publishedAt` (свежие сверху), первые посты серий остаются на страницах серий и в ленту не входят. Кадр карточки — медиа заметки, иначе обложка серии.
+- Число карточек (`latest: 6`) и путь архива (`posts: /annflow/posts/`) лежат в `channel.json`, показ на главной включается `latest: true` в `projects.yaml`.
+- На главной и в `/annflow/` лента `ProjectStrip` «Последние посты» стоит над «Проектами»; в архиве `PostsPage.astro` все заметки идут списком по дате. RU/EN, без клиентского JS, ссылки ведут на страницы заметок на сайте.
+
+### Alternatives / rejected options
+- Сырые посты Telegram вместо заметок: часть постов объединена в заметки, у сырых постов нет страниц на сайте.
+- «Все →» прямо в Telegram: владелец выбрал полноценный архив по дате на сайте.
+- Лента только в `/annflow/`: владелец выбрал видимость и на главной.
+
+### Consequences
+- Последние 6 заметок видны в обоих местах, архив содержит 57 заметок; при добавлении новой заметки лента и архив обновляются автоматически.
+- Тесты ленты на главной уточнены: проектная лента адресуется `#contents-annflow`, лента постов — `#latest-annflow`; добавлены проверки архива и `/annflow/`.
 
 ---
 
