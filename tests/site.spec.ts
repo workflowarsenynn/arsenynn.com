@@ -341,6 +341,8 @@ test('annFlow: последние посты и проекты лентами, �
   await expect(projectCards).toHaveCount(7);
   for (const link of await projectCards.all()) await expect(link).toHaveAttribute('href', /^\/annflow\/projects\/[a-z-]+\/$/);
   await expect(projectCards.first()).toContainText('LiveContext');
+  await expect(projectCards.first()).toContainText('Как связать живой разговор с памятью проекта');
+  await expect(projects.locator('.strip__frame')).toHaveCount(0);
   await expect(projects.locator('.strip__count')).toHaveText('7');
   const latestBox = (await latest.boundingBox())!;
   expect((await projects.boundingBox())!.y).toBeGreaterThan(latestBox.y);

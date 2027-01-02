@@ -465,6 +465,7 @@
   email: annflow@arsenynn.com
   latest: true
   contentsAll: /annflow/
+  contentsVariant: text
   contents:
     - title: "LiveContext"
       note: "Как связать живой разговор с памятью проекта"

@@ -70,6 +70,7 @@ const latestPosts = project.latest ? await getLatestPosts(locale) : [];
       part={project.title}
       items={project.contents.map((item) => ({ ...item, num: item.meta, chapter: item.url ? chapterOf(item.url) : undefined }))}
       all={project.contentsAll}
+      variant={project.contentsVariant}
     />
   )}
   {hasAbout && (

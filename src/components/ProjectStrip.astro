@@ -35,14 +35,16 @@ type Props = {
   introUrl?: string;
   /** Уровень заголовка ленты: на главной h3 под названием проекта, в мире — h2 под h1. */
   level?: 2 | 3;
+  /** text — компактная лента без кадров: только название и краткое описание. */
+  variant?: 'cards' | 'text';
 };
-const { id, label, owner, items, all, part, introId, introText, introUrl, level = 3 } = Astro.props;
+const { id, label, owner, items, all, part, introId, introText, introUrl, level = 3, variant = 'cards' } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = ui[locale];
 const headingId = `${id}-label`;
 const Heading = level === 2 ? 'h2' : 'h3';
 ---
-<section class="strip" id={id} aria-labelledby={headingId}>
+<section class:list={['strip', { 'strip--text': variant === 'text' }]} id={id} aria-labelledby={headingId}>
   <div class="strip__head">
     <Heading class="strip__label" id={headingId}>{label} <span class="strip__count">{items.length}</span></Heading>
     {all && (
@@ -85,20 +87,22 @@ const Heading = level === 2 ? 'h2' : 'h3';
           data-chapter={item.chapter}
           aria-haspopup={item.youtube && !item.chapter ? 'dialog' : undefined}
         >
-          <span class="strip__frame" aria-hidden="true">
-            {item.thumb ? (
-              <img src={asset(item.thumb)} width="800" height="450" alt="" loading="lazy" decoding="async" />
-            ) : (
-              <span class="strip__frame-num">{item.num}</span>
-            )}
-            {item.youtube || item.chapter ? (
-              <>
-                <svg class="strip__mark only-js" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0l10 6-10 6z" /></svg>
-                <span class="strip__mark only-nojs">↗</span>
-              </>
-            ) : !item.path && <span class="strip__mark">↗</span>}
-          </span>
-          {item.num && (
+          {variant !== 'text' && (
+            <span class="strip__frame" aria-hidden="true">
+              {item.thumb ? (
+                <img src={asset(item.thumb)} width="800" height="450" alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span class="strip__frame-num">{item.num}</span>
+              )}
+              {item.youtube || item.chapter ? (
+                <>
+                  <svg class="strip__mark only-js" viewBox="0 0 10 12" width="10" height="12"><path d="M0 0l10 6-10 6z" /></svg>
+                  <span class="strip__mark only-nojs">↗</span>
+                </>
+              ) : !item.path && <span class="strip__mark">↗</span>}
+            </span>
+          )}
+          {variant !== 'text' && item.num && (
             <span class="strip__meta" aria-hidden="true">
               <span class="chapter__num">{item.num}</span>
               {item.duration && <span class="chapter__time">{item.duration}</span>}
@@ -106,12 +110,12 @@ const Heading = level === 2 ? 'h2' : 'h3';
           )}
           <span class="chapter__title">{item.title}</span>
           {item.note && <span class="strip__note">{item.note}</span>}
-          {item.youtube || item.chapter ? (
+          {variant !== 'text' && (item.youtube || item.chapter ? (
             <>
               <span class="visually-hidden only-js">{`${item.num ?? ''}${t.playVideo}`}</span>
               <span class="visually-hidden only-nojs">{`${item.num ?? ''}${t.newTab}`}</span>
             </>
-          ) : !item.path && <span class="visually-hidden">{`${item.num ?? ''}${t.newTab}`}</span>}
+          ) : !item.path && <span class="visually-hidden">{`${item.num ?? ''}${t.newTab}`}</span>)}
         </a>
       </li>
     ))}
@@ -269,6 +273,29 @@ const Heading = level === 2 ? 'h2' : 'h3';
     color: var(--color-muted);
     font-size: var(--text-meta);
     line-height: 1.4;
+  }
+
+  /* Компактная текстовая лента без кадров: одна строка заголовка и краткое описание. */
+  .strip--text .strip__track {
+    gap: var(--space-3);
+  }
+
+  .strip--text .strip__item {
+    width: min(76%, 16rem);
+  }
+
+  .strip--text .strip__card {
+    min-height: var(--tap);
+    gap: 0.15rem;
+  }
+
+  .strip--text .chapter__title {
+    transition: color var(--duration) ease;
+  }
+
+  .strip--text .strip__card:hover .chapter__title,
+  .strip--text .strip__card:focus-visible .chapter__title {
+    color: var(--color-accent);
   }
 
   /* Текст вступления: advisory, long reading — Source Serif 4, мера ~62ch, 18/19 px, 1.6. */
