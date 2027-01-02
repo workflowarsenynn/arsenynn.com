@@ -276,25 +276,27 @@ const Heading = level === 2 ? 'h2' : 'h3';
     line-height: 1.4;
   }
 
-  /* Текстовая лента без кадров: строка-указатель «номер · название — описание». */
+  /* Узкая текстовая колонка без кадра: номер, название и краткое описание под ним. */
   .strip--text .strip__track {
-    align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .strip--text .strip__item {
-    width: auto;
+    width: min(64%, 13rem);
   }
 
   .strip--text .strip__card {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.45rem;
+    row-gap: 0.1rem;
     align-items: baseline;
-    gap: 0.45rem;
     min-height: var(--tap);
-    white-space: nowrap;
   }
 
   .strip__index {
+    grid-column: 1;
+    grid-row: 1;
     color: var(--color-muted);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
@@ -302,22 +304,20 @@ const Heading = level === 2 ? 'h2' : 'h3';
   }
 
   .strip--text .chapter__title {
+    grid-column: 2;
+    grid-row: 1;
     font-family: var(--font-ui);
     font-size: var(--text-meta);
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.35;
     transition: color var(--duration) ease;
   }
 
   .strip--text .strip__note {
+    grid-column: 2;
+    grid-row: 2;
     font-size: 0.875rem;
-    line-height: 1.4;
-  }
-
-  .strip--text .strip__note::before {
-    content: '—';
-    margin-right: 0.4em;
-    color: var(--color-line-strong);
+    line-height: 1.35;
   }
 
   .strip--text .strip__card:hover .chapter__title,

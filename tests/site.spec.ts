@@ -352,11 +352,11 @@ test('annFlow: последние посты и проекты лентами, �
   await track.scrollIntoViewIfNeeded();
   const m = await track.evaluate((el) => ({
     scrollable: el.scrollWidth > el.clientWidth,
-    singleLine: [...el.querySelectorAll('.strip__card')].every((card) => card.getBoundingClientRect().height < 60),
+    narrow: [...el.querySelectorAll('.strip__card')].every((card) => card.getBoundingClientRect().width <= 224),
     page: document.documentElement.scrollWidth - innerWidth,
   }));
   expect(m.scrollable).toBe(true);
-  expect(m.singleLine).toBe(true);
+  expect(m.narrow).toBe(true);
   expect(m.page).toBeLessThanOrEqual(0);
   await track.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
   await expect(projectCards.last()).toBeInViewport();
