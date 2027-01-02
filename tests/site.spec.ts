@@ -343,6 +343,7 @@ test('annFlow: последние посты и проекты лентами, �
   await expect(projectCards.first()).toContainText('LiveContext');
   await expect(projectCards.first()).toContainText('Как связать живой разговор с памятью проекта');
   await expect(projects.locator('.strip__frame')).toHaveCount(0);
+  await expect(projects.locator('.strip__index').first()).toHaveText('01');
   await expect(projects.locator('.strip__count')).toHaveText('7');
   const latestBox = (await latest.boundingBox())!;
   expect((await projects.boundingBox())!.y).toBeGreaterThan(latestBox.y);
@@ -351,11 +352,11 @@ test('annFlow: последние посты и проекты лентами, �
   await track.scrollIntoViewIfNeeded();
   const m = await track.evaluate((el) => ({
     scrollable: el.scrollWidth > el.clientWidth,
-    second: el.children[1].getBoundingClientRect().left,
+    singleLine: [...el.querySelectorAll('.strip__card')].every((card) => card.getBoundingClientRect().height < 60),
     page: document.documentElement.scrollWidth - innerWidth,
   }));
   expect(m.scrollable).toBe(true);
-  expect(m.second).toBeLessThan(390);
+  expect(m.singleLine).toBe(true);
   expect(m.page).toBeLessThanOrEqual(0);
   await track.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
   await expect(projectCards.last()).toBeInViewport();

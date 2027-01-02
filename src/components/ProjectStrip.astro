@@ -76,7 +76,7 @@ const Heading = level === 2 ? 'h2' : 'h3';
   )}
 
   <ul class="strip__track" data-part={part}>
-    {items.map((item) => (
+    {items.map((item, index) => (
       <li class="strip__item">
         <a
           class:list={['strip__card', 'chapter', { 'chapter--accent': item.accent }]}
@@ -108,6 +108,7 @@ const Heading = level === 2 ? 'h2' : 'h3';
               {item.duration && <span class="chapter__time">{item.duration}</span>}
             </span>
           )}
+          {variant === 'text' && <span class="strip__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
           <span class="chapter__title">{item.title}</span>
           {item.note && <span class="strip__note">{item.note}</span>}
           {variant !== 'text' && (item.youtube || item.chapter ? (
@@ -275,22 +276,48 @@ const Heading = level === 2 ? 'h2' : 'h3';
     line-height: 1.4;
   }
 
-  /* Компактная текстовая лента без кадров: одна строка заголовка и краткое описание. */
+  /* Текстовая лента без кадров: строка-указатель «номер · название — описание». */
   .strip--text .strip__track {
-    gap: var(--space-3);
+    align-items: center;
+    gap: var(--space-4);
   }
 
   .strip--text .strip__item {
-    width: min(76%, 16rem);
+    width: auto;
   }
 
   .strip--text .strip__card {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.45rem;
     min-height: var(--tap);
-    gap: 0.15rem;
+    white-space: nowrap;
+  }
+
+  .strip__index {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
   }
 
   .strip--text .chapter__title {
+    font-family: var(--font-ui);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    line-height: 1.4;
     transition: color var(--duration) ease;
+  }
+
+  .strip--text .strip__note {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .strip--text .strip__note::before {
+    content: '—';
+    margin-right: 0.4em;
+    color: var(--color-line-strong);
   }
 
   .strip--text .strip__card:hover .chapter__title,
